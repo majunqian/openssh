@@ -461,7 +461,7 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
-* Thu Jul 2 2020 openEuler Buildteam <buildteam@openeuler.org> - 8.2P1-5
+* Thu Jul 2 2020 zhouyihang<zhouyihang3@huawei.com> - 8.2P1-5
 - Type:cves
 - ID:CVE-2020-12062
 - SUG:NA
