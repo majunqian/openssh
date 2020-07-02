@@ -9,7 +9,7 @@
 
 Name:           openssh
 Version:        8.2p1
-Release:        4
+Release:        5
 URL:            http://www.openssh.com/portable.html
 License:        BSD
 Summary:        An open source implementation of SSH protocol version 2
@@ -28,64 +28,66 @@ Source12:       sshd-keygen@.service
 Source13:       sshd-keygen
 Source14:       sshd.tmpfiles
 Source15:       sshd-keygen.target
-Patch100:       openssh-6.7p1-coverity.patch
-Patch200:       openssh-7.6p1-audit.patch
-Patch201:       openssh-7.1p2-audit-race-condition.patch
-Patch300:       pam_ssh_agent_auth-0.9.3-build.patch
-Patch301:       pam_ssh_agent_auth-0.10.3-seteuid.patch
-Patch302:       pam_ssh_agent_auth-0.9.2-visibility.patch
-Patch305:       pam_ssh_agent_auth-0.9.3-agent_structure.patch
-Patch306:       pam_ssh_agent_auth-0.10.2-compat.patch
-Patch307:       pam_ssh_agent_auth-0.10.2-dereference.patch
-Patch400:       openssh-7.8p1-role-mls.patch
-Patch404:       openssh-6.6p1-privsep-selinux.patch
-Patch501:       openssh-6.7p1-ldap.patch
-Patch502:       openssh-6.6p1-keycat.patch
-Patch601:       openssh-6.6p1-allow-ip-opts.patch
-Patch604:       openssh-6.6p1-keyperm.patch
-Patch606:       openssh-5.9p1-ipv6man.patch
-Patch607:       openssh-5.8p2-sigpipe.patch
-Patch609:       openssh-7.2p2-x11.patch
-Patch700:       openssh-7.7p1-fips.patch
-Patch702:       openssh-5.1p1-askpass-progress.patch
-Patch703:       openssh-4.3p2-askpass-grab-info.patch
-Patch707:       openssh-7.7p1.patch
-Patch711:       openssh-7.8p1-UsePAM-warning.patch
-Patch712:       openssh-6.3p1-ctr-evp-fast.patch
-Patch713:       openssh-6.6p1-ctr-cavstest.patch
-Patch714:       openssh-6.7p1-kdf-cavs.patch
-Patch800:       openssh-8.0p1-gssapi-keyex.patch
-Patch801:       openssh-6.6p1-force_krb.patch
-Patch802:       openssh-6.6p1-GSSAPIEnablek5users.patch
-Patch804:       openssh-7.7p1-gssapi-new-unique.patch
-Patch805:       openssh-7.2p2-k5login_directory.patch
-Patch901:       openssh-6.6p1-kuserok.patch
-Patch906:       openssh-6.4p1-fromto-remote.patch
-Patch916:       openssh-6.6.1p1-selinux-contexts.patch
-Patch918:       openssh-6.6.1p1-log-in-chroot.patch
-Patch919:       openssh-6.6.1p1-scp-non-existing-directory.patch
-Patch922:       openssh-6.8p1-sshdT-output.patch
-Patch926:       openssh-6.7p1-sftp-force-permission.patch
-Patch939:       openssh-7.2p2-s390-closefrom.patch
-Patch944:       openssh-7.3p1-x11-max-displays.patch
-Patch948:       openssh-7.4p1-systemd.patch
-Patch949:       openssh-7.6p1-cleanup-selinux.patch
-Patch950:       openssh-7.5p1-sandbox.patch
-Patch951:       openssh-8.0p1-pkcs11-uri.patch
-Patch953:       openssh-7.8p1-scp-ipv6.patch
-Patch958:       openssh-7.9p1-ssh-copy-id.patch
-Patch962:       openssh-8.0p1-crypto-policies.patch
-Patch963:       openssh-8.0p1-openssl-evp.patch
-Patch964:       openssh-8.0p1-openssl-kdf.patch
-Patch965:       openssh-8.2p1-visibility.patch
-
-Patch9004:      bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
-Patch9005:      bugfix-openssh-6.6p1-log-usepam-no.patch
-Patch9006:      bugfix-openssh-add-option-check-username-splash.patch
-Patch9007:      feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
-Patch9009:      bugfix-openssh-fix-sftpserver.patch
-Patch9010:      bugfix-debug3-to-verbose-in-command.patch
-Patch9011:      set-sshd-config.patch
+Patch0:         openssh-6.7p1-coverity.patch
+Patch1:         openssh-7.6p1-audit.patch
+Patch2:         openssh-7.1p2-audit-race-condition.patch
+Patch3:         pam_ssh_agent_auth-0.9.3-build.patch
+Patch4:         pam_ssh_agent_auth-0.10.3-seteuid.patch
+Patch5:         pam_ssh_agent_auth-0.9.2-visibility.patch
+Patch6:         pam_ssh_agent_auth-0.9.3-agent_structure.patch
+Patch7:         pam_ssh_agent_auth-0.10.2-compat.patch
+Patch8:         pam_ssh_agent_auth-0.10.2-dereference.patch
+Patch9:         openssh-7.8p1-role-mls.patch
+Patch10:        openssh-6.6p1-privsep-selinux.patch
+Patch11:        openssh-6.7p1-ldap.patch
+Patch12:        openssh-6.6p1-keycat.patch
+Patch13:        openssh-6.6p1-allow-ip-opts.patch
+Patch14:        openssh-6.6p1-keyperm.patch
+Patch15:        openssh-5.9p1-ipv6man.patch
+Patch16:        openssh-5.8p2-sigpipe.patch
+Patch17:        openssh-7.2p2-x11.patch
+Patch18:        openssh-7.7p1-fips.patch
+Patch19:        openssh-5.1p1-askpass-progress.patch
+Patch20:        openssh-4.3p2-askpass-grab-info.patch
+Patch21:        openssh-7.7p1.patch
+Patch22:        openssh-7.8p1-UsePAM-warning.patch
+Patch23:        openssh-6.3p1-ctr-evp-fast.patch
+Patch24:        openssh-6.6p1-ctr-cavstest.patch
+Patch25:        openssh-6.7p1-kdf-cavs.patch
+Patch26:        openssh-8.0p1-gssapi-keyex.patch
+Patch27:        openssh-6.6p1-force_krb.patch
+Patch28:        openssh-6.6p1-GSSAPIEnablek5users.patch
+Patch29:        openssh-7.7p1-gssapi-new-unique.patch
+Patch30:        openssh-7.2p2-k5login_directory.patch
+Patch31:        openssh-6.6p1-kuserok.patch
+Patch32:        openssh-6.4p1-fromto-remote.patch
+Patch33:        openssh-6.6.1p1-selinux-contexts.patch
+Patch34:        openssh-6.6.1p1-log-in-chroot.patch
+Patch35:        openssh-6.6.1p1-scp-non-existing-directory.patch
+Patch36:        openssh-6.8p1-sshdT-output.patch
+Patch37:        openssh-6.7p1-sftp-force-permission.patch
+Patch38:        openssh-7.2p2-s390-closefrom.patch
+Patch39:        openssh-7.3p1-x11-max-displays.patch
+Patch40:        openssh-7.4p1-systemd.patch
+Patch41:        openssh-7.6p1-cleanup-selinux.patch
+Patch42:        openssh-7.5p1-sandbox.patch
+Patch43:        openssh-8.0p1-pkcs11-uri.patch
+Patch44:        openssh-7.8p1-scp-ipv6.patch
+Patch45:        openssh-7.9p1-ssh-copy-id.patch
+Patch46:        openssh-8.0p1-crypto-policies.patch
+Patch47:        openssh-8.0p1-openssl-evp.patch
+Patch48:        openssh-8.0p1-openssl-kdf.patch
+Patch49:        openssh-8.2p1-visibility.patch
+Patch50:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
+Patch51:        bugfix-openssh-6.6p1-log-usepam-no.patch
+Patch52:        bugfix-openssh-add-option-check-username-splash.patch
+Patch53:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
+Patch54:        bugfix-openssh-fix-sftpserver.patch
+Patch55:        bugfix-debug3-to-verbose-in-command.patch
+Patch56:        set-sshd-config.patch
+Patch57:        CVE-2020-12062-1.patch
+Patch58:        CVE-2020-12062-2.patch
+Patch59:        upstream-expose-vasnmprintf.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -182,68 +184,71 @@ instance. The module is most useful for su and sudo service stacks.
 %setup -q -a 4
 
 pushd pam_ssh_agent_auth-0.10.3
-%patch300 -p2 -b .psaa-build
-%patch301 -p2 -b .psaa-seteuid
-%patch302 -p2 -b .psaa-visibility
-%patch306 -p2 -b .psaa-compat
-%patch305 -p2 -b .psaa-agent
-%patch307 -p2 -b .psaa-deref
+%patch3 -p2 -b .psaa-build
+%patch4 -p2 -b .psaa-seteuid
+%patch5 -p2 -b .psaa-visibility
+%patch7 -p2 -b .psaa-compat
+%patch6 -p2 -b .psaa-agent
+%patch8 -p2 -b .psaa-deref
 # Remove duplicate headers and library files
 rm -f $(cat %{SOURCE5})
 popd
 
-%patch400 -p1 -b .role-mls
-%patch404 -p1 -b .privsep-selinux
-%patch501 -p1 -b .ldap
-%patch502 -p1 -b .keycat
-%patch601 -p1 -b .ip-opts
-%patch604 -p1 -b .keyperm
-%patch606 -p1 -b .ipv6man
-%patch607 -p1 -b .sigpipe
-%patch609 -p1 -b .x11
-%patch702 -p1 -b .progress
-%patch703 -p1 -b .grab-info
-%patch707 -p1
-%patch711 -p1 -b .log-usepam-no
-%patch712 -p1 -b .evp-ctr
-%patch713 -p1 -b .ctr-cavs
-%patch714 -p1 -b .kdf-cavs
-%patch800 -p1 -b .gsskex
-%patch801 -p1 -b .force_krb
-%patch804 -p1 -b .ccache_name
-%patch805 -p1 -b .k5login
-%patch901 -p1 -b .kuserok
-%patch906 -p1 -b .fromto-remote
-%patch916 -p1 -b .contexts
-%patch918 -p1 -b .log-in-chroot
-%patch919 -p1 -b .scp
-%patch802 -p1 -b .GSSAPIEnablek5users
-%patch922 -p1 -b .sshdt
-%patch926 -p1 -b .sftp-force-mode
-%patch939 -p1 -b .s390-dev
-%patch944 -p1 -b .x11max
-%patch948 -p1 -b .systemd
-%patch949 -p1 -b .refactor
-%patch950 -p1 -b .sandbox
-%patch951 -p1 -b .pkcs11-uri
-%patch953 -p1 -b .scp-ipv6
-%patch958 -p1 -b .ssh-copy-id
-%patch962 -p1 -b .crypto-policies
-%patch963 -p1 -b .openssl-evp
-%patch964 -p1 -b .openssl-kdf
-%patch965 -p1 -b .visibility
-%patch200 -p1 -b .audit
-%patch201 -p1 -b .audit-race
-%patch700 -p1 -b .fips
-%patch100 -p1 -b .coverity
+%patch9 -p1 -b .role-mls
+%patch10 -p1 -b .privsep-selinux
+%patch11 -p1 -b .ldap
+%patch12 -p1 -b .keycat
+%patch13 -p1 -b .ip-opts
+%patch14 -p1 -b .keyperm
+%patch15 -p1 -b .ipv6man
+%patch16 -p1 -b .sigpipe
+%patch17 -p1 -b .x11
+%patch19 -p1 -b .progress
+%patch20 -p1 -b .grab-info
+%patch21 -p1
+%patch22 -p1 -b .log-usepam-no
+%patch23 -p1 -b .evp-ctr
+%patch24 -p1 -b .ctr-cavs
+%patch25 -p1 -b .kdf-cavs
+%patch26 -p1 -b .gsskex
+%patch27 -p1 -b .force_krb
+%patch29 -p1 -b .ccache_name
+%patch30 -p1 -b .k5login
+%patch31 -p1 -b .kuserok
+%patch32 -p1 -b .fromto-remote
+%patch33 -p1 -b .contexts
+%patch34 -p1 -b .log-in-chroot
+%patch35 -p1 -b .scp
+%patch28 -p1 -b .GSSAPIEnablek5users
+%patch36 -p1 -b .sshdt
+%patch37 -p1 -b .sftp-force-mode
+%patch38 -p1 -b .s390-dev
+%patch39 -p1 -b .x11max
+%patch40 -p1 -b .systemd
+%patch41 -p1 -b .refactor
+%patch42 -p1 -b .sandbox
+%patch43 -p1 -b .pkcs11-uri
+%patch44 -p1 -b .scp-ipv6
+%patch45 -p1 -b .ssh-copy-id
+%patch46 -p1 -b .crypto-policies
+%patch47 -p1 -b .openssl-evp
+%patch48 -p1 -b .openssl-kdf
+%patch49 -p1 -b .visibility
+%patch1 -p1 -b .audit
+%patch2 -p1 -b .audit-race
+%patch18 -p1 -b .fips
+%patch0 -p1 -b .coverity
 
-%patch9004 -p1
-%patch9005 -p1
-%patch9006 -p1
-%patch9007 -p1
-%patch9009 -p1
-%patch9010 -p1
-%patch9011 -p1
+%patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
+%patch54 -p1
+%patch55 -p1
+%patch56 -p1
+%patch57 -p1
+%patch58 -p1
+%patch59 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -456,6 +461,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Thu Jul 2 2020 openEuler Buildteam <buildteam@openeuler.org> - 8.2P1-5
+- Type:cves
+- ID:CVE-2020-12062
+- SUG:NA
+- DESC:Fix CVE-2020-12062
+
 * Tue Jun 9 2020 openEuler Buildteam <buildteam@openeuler.org> - 8.2P1-4
 - Type:bugfix
 - ID:NA
