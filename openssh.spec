@@ -293,10 +293,7 @@ fi
     --with-privsep-path=%{_var}/empty/sshd --disable-strip \
     --without-zlib-version-check --with-ssl-engine --with-ipaddr-display \
     --with-pie=no --without-hardening --with-systemd --with-default-pkcs11-provider=yes \
-    --with-ldap --with-pam --with-selinux --with-audit=linux \
-%ifnarch riscv64	
-     --with-sandbox=seccomp_filter \
-%endif
+    --with-ldap --with-pam --with-selinux --with-audit=linux --with-sandbox=seccomp_filter \
     --with-kerberos5${krb5_prefix:+=${krb5_prefix}} --with-libedit
 
 make
