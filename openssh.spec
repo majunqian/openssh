@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 8
+%global openssh_release 9
 
 Name:           openssh
 Version:        8.2p1
@@ -462,6 +462,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Dec 18 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-9
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:update key file permissions to 600
+
 * Wed Dec 09 2020 quanhongfei<quanhongfei@huawei.com> - 8.2P1-8
 - Type:bugfix
 - CVE:NA
