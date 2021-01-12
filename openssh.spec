@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 9
+%global openssh_release 10
 
 Name:           openssh
 Version:        8.2p1
@@ -89,6 +89,7 @@ Patch56:        set-sshd-config.patch
 Patch57:        CVE-2020-12062-1.patch
 Patch58:        CVE-2020-12062-2.patch
 Patch59:        upstream-expose-vasnmprintf.patch
+Patch60:	CVE-2020-14145.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -250,6 +251,7 @@ popd
 %patch57 -p1
 %patch58 -p1
 %patch59 -p1
+%patch60 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -462,6 +464,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Jan 12 2021 yuboyun<yuboyun@huawei.com> - 8.2P1-10
+- Type:cves
+- ID:CVE-2020-14145
+- SUG:NA
+- DESC:Fix CVE-2020-14145
+
 * Fri Dec 18 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-9
 - Type:bugfix
 - CVE:NA
