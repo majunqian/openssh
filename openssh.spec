@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 12
+%global openssh_release 13
 
 Name:           openssh
 Version:        8.2p1
@@ -89,8 +89,9 @@ Patch56:        set-sshd-config.patch
 Patch57:        CVE-2020-12062-1.patch
 Patch58:        CVE-2020-12062-2.patch
 Patch59:        upstream-expose-vasnmprintf.patch
-Patch60:	CVE-2020-14145.patch
-Patch61:	add-strict-scp-check-for-CVE-2020-15778.patch
+Patch60:        CVE-2020-14145.patch
+Patch61:        add-strict-scp-check-for-CVE-2020-15778.patch
+Patch62:        backport-move-closefrom-to-before-first-malloc.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -254,6 +255,7 @@ popd
 %patch59 -p1
 %patch60 -p1
 %patch61 -p1
+%patch62 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -465,6 +467,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Aug 09 2021 chxssg<chxssg@qq.com> - 8.2P1-13
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:move closefrom to before first malloc
+
 * Tue Aug 03 2021 weidong<weidong@uniontech.com> - 8.2P1-12
 - Type:bugfix
 - CVE:NA
