@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 13
+%global openssh_release 14
 
 Name:           openssh
 Version:        8.2p1
@@ -94,6 +94,8 @@ Patch61:        CVE-2020-14145.patch
 Patch62:        add-strict-scp-check-for-CVE-2020-15778.patch
 Patch63:        backport-move-closefrom-to-before-first-malloc.patch
 Patch64:	backport-upstream-Remove-debug-message-from-sigchld-handler.patch
+Patch65:	backport-CVE-2021-41617-1.patch
+Patch66:	backport-CVE-2021-41617-2.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -260,6 +262,8 @@ popd
 %patch62 -p1
 %patch63 -p1
 %patch64 -p1
+%patch65 -p1
+%patch66 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -474,6 +478,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Oct 29 2021 kircher<majun65@huawei.com> - 8.2P1-14
+- Type:CVE
+- CVE:CVE-2021-41617
+- SUG:NA
+- DESC:fix CVE-2021-41617
+
 * Fri Jul 30 2021 kircher<majun65@huawei.com> - 8.2P1-13
 - Type:bugfix
 - CVE:NA
