@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 15
+%global openssh_release 16
 
 Name:           openssh
 Version:        8.2p1
@@ -95,6 +95,7 @@ Patch62:        backport-move-closefrom-to-before-first-malloc.patch
 Patch63:        backport-CVE-2021-41617-1.patch
 Patch64:        backport-CVE-2021-41617-2.patch
 Patch65:	backport-upstream-Refactor-private-key-parsing.-Eliminates-a-.patch
+Patch66:	backport-CVE-2021-28041.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -262,6 +263,7 @@ popd
 %patch63 -p1
 %patch64 -p1
 %patch65 -p1
+%patch66 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -473,6 +475,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Wed Dec 15 2021 renmingshuai<renmingshuai@huawei.com> - 8.2P1-16
+- Type:cves
+- CVE:CVE-2021-28041
+- SUG:NA
+- DESC:fix CVE-2021-28041
+
 * Sat Oct 30 2021 majun<majun65@huawei.com> - 8.2P1-15
 - Type:bugfix
 - CVE:NA
