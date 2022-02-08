@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 16
+%global openssh_release 17
 
 Name:           openssh
 Version:        8.2p1
@@ -96,6 +96,8 @@ Patch63:        backport-CVE-2021-41617-1.patch
 Patch64:        backport-CVE-2021-41617-2.patch
 Patch65:	backport-upstream-Refactor-private-key-parsing.-Eliminates-a-.patch
 Patch66:	backport-CVE-2021-28041.patch
+Patch67:	backport-change-convtime-form-returning-long-to-returning-int.patch
+Patch68:	backport-change-types-in-convtime-unit-test-to-int-to-match.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -264,6 +266,8 @@ popd
 %patch64 -p1
 %patch65 -p1
 %patch66 -p1
+%patch67 -p1
+%patch68 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -475,6 +479,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Feb 8 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-17
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:fix change convtime form returning long to returning int
+
 * Wed Dec 15 2021 renmingshuai<renmingshuai@huawei.com> - 8.2P1-16
 - Type:cves
 - CVE:CVE-2021-28041
