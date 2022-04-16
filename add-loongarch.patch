@@ -1,0 +1,14 @@
+diff --git a/configure.ac b/configure.ac
+index 307e974..4a83239 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -972,6 +972,9 @@ main() { if (NSVersionOfRunTimeLibrary("System") >= (60 << 16))
+ 	riscv64-*)
+ 		seccomp_audit_arch=AUDIT_ARCH_RISCV64
+ 		;;
++       loongarch64-*)
++               seccomp_audit_arch=AUDIT_ARCH_LOONGARCHEL64
++               ;;
+ 	esac
+ 	if test "x$seccomp_audit_arch" != "x" ; then
+ 		AC_MSG_RESULT(["$seccomp_audit_arch"])
