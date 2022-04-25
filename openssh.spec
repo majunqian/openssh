@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 2
+%global openssh_release 3
 
 Name:           openssh
 Version:        8.8p1
@@ -422,6 +422,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Apr 25 2022 Kai Liu <kai.liu@suse.com> - 8.8p1-3
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:Fix incorrect sftp-server binary path in /etc/ssh/sshd_config
+
 * Tue Mar 08 2021 kircher<majun65@huawei.com> - 8.8P1-2
 - Type:bugfix
 - CVE:NA
