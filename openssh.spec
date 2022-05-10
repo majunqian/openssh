@@ -428,7 +428,7 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:Fix incorrect sftp-server binary path in /etc/ssh/sshd_config
 
-* Tue Mar 08 2021 kircher<majun65@huawei.com> - 8.8P1-2
+* Tue Mar 08 2022 kircher<majun65@huawei.com> - 8.8P1-2
 - Type:bugfix
 - CVE:NA
 - SUG:NA
