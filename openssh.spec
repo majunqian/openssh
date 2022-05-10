@@ -479,7 +479,7 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:move closefrom to before first malloc
 
-* Wen Jul 28 2021 seuzw<930zhaowei@163.com> - 8.2P1-10
+* Wed Jul 28 2021 seuzw<930zhaowei@163.com> - 8.2P1-10
 - Type:cves
 - CVE:CVE-2020-15778
 - SUG:NA
@@ -503,7 +503,7 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:keep pam_ssh_agent_auth change release number with openssh
 
-* Thu Sep 15 2020 liulong<liulong20@huawei.com> - 8.2P1-6
+* Tue Sep 15 2020 liulong<liulong20@huawei.com> - 8.2P1-6
 - Type:cves
 - ID:CVE-2018-15919
 - SUG:NA
