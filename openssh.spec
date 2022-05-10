@@ -507,7 +507,7 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:add strict-scp-check for check command injection
 
-* Tue Jul 12 2021 panchenbo<panchenbo@uniontech.com> - 8.2P1-11
+* Mon Jul 12 2021 panchenbo<panchenbo@uniontech.com> - 8.2P1-11
 - fix pam_ssh_agent_auth.8.gz conflicts
 
 * Tue Jan 12 2021 yuboyun<yuboyun@huawei.com> - 8.2P1-10
