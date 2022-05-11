@@ -520,7 +520,7 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:keep pam_ssh_agent_auth change release number with openssh
 
-* Thu Sep 15 2020 liulong<liulong20@huawei.com> - 8.2P1-6
+* Tue Sep 15 2020 liulong<liulong20@huawei.com> - 8.2P1-6
 - Type:cves
 - ID:CVE-2018-15919
 - SUG:NA
