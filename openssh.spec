@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 16
+%global openssh_release 17
 
 Name:           openssh
 Version:        8.2p1
@@ -97,6 +97,7 @@ Patch64:        backport-CVE-2021-41617-2.patch
 Patch65:        backport-CVE-2021-28041.patch
 Patch66:        backport-change-convtime-form-returning-long-to-returning-int.patch
 Patch67:        backport-change-types-in-convtime-unit-test-to-int-to-match.patch
+Patch68:        feature-add-SMx-support.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -266,6 +267,7 @@ popd
 %patch65 -p1
 %patch66 -p1
 %patch67 -p1
+%patch68 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -477,6 +479,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Thu Sep 1 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-17
+- Type:requirement
+- CVE:
+- SUG:NA
+- DESC:add SMx support in openssh
+
 * Tue Feb 8 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-16
 - Type:bugfix
 - CVE:
