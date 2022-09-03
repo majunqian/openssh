@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 17
+%global openssh_release 18
 
 Name:           openssh
 Version:        8.2p1
@@ -479,6 +479,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Sat Sep 3 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-18
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:modify After=network.target in sshd.service
+
 * Thu Sep 1 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-17
 - Type:requirement
 - CVE:
