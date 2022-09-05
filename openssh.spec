@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 20
+%global openssh_release 21
 
 Name:           openssh
 Version:        8.2p1
@@ -103,6 +103,7 @@ Patch68:        feature-add-SMx-support.patch
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
 Requires:       openssh-server = %{version}-%{release} %{name}-help
+Requires:       openssl-libs >= 1:1.1.1f-1
 
 BuildRequires:  gtk2-devel libX11-devel openldap-devel autoconf automake perl-interpreter perl-generators
 BuildRequires:  zlib-devel audit-libs-devel >= 2.0.5 util-linux groff pam-devel fipscheck-devel >= 1.3.0
@@ -481,7 +482,13 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
-* Wed Jun 17 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-20
+* Wed Sep 5 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-21
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:add require openssl version
+
+* Mon Sep 5 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-20
 - Type:bugfix
 - CVE:
 - SUG:NA
