@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 22
+%global openssh_release 23
 
 Name:           openssh
 Version:        8.2p1
@@ -102,7 +102,7 @@ Patch68:        feature-add-SMx-support.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
-Requires:       openssh-server = %{version}-%{release} %{name}-help = %{version}-%{release}
+Requires:       openssh-server = %{version}-%{release}
 Requires:       openssl-libs >= 1:1.1.1f-1
 
 BuildRequires:  gtk2-devel libX11-devel openldap-devel autoconf automake perl-interpreter perl-generators
@@ -482,6 +482,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Sep 9 2022 lvfei<lvfei@kylinos.cn> - 8.2P1-23
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC: remove require openssh-help version
+
 * Thu Sep 8 2022 licihua<licihua@huawei.com> - 8.2P1-22
 - Type:bugfix
 - CVE:
