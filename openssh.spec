@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 7
+%global openssh_release 8
 
 Name:           openssh
 Version:        8.8p1
@@ -91,6 +91,14 @@ Patch59:        set-sshd-config.patch
 Patch6001:	backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
 Patch61:	add-strict-scp-check-for-CVE-2020-15778.patch
 Patch62:	feature-add-SMx-support.patch
+Patch63:        backport-upstream-if-sshpkt-functions-fail-then-password-is-n.patch
+Patch64:        backport-upstream-Make-sure-not-to-fclose-the-same-fd-twice-i.patch
+Patch65:        backport-upstream-Donot-attempt-to-fprintf-a-null-identity-co.patch
+Patch66:        backport-upstream-ignore-SIGPIPE-earlier-in-main-specifically.patch
+Patch67:        backport-upstream-Always-return-allocated-strings-from-the-ke.patch
+Patch68:        backport-Don-t-leak-the-strings-allocated-by-order_h.patch
+Patch69:        backport-Return-ERANGE-from-getcwd-if-buffer-size-is-1.patch
+Patch70:        backport-upstream-double-free-in-error-path-from-Eusgor-via-G.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -231,6 +239,14 @@ popd
 %patch6001 -p1
 %patch61 -p1
 %patch62 -p1
+%patch63 -p1
+%patch64 -p1
+%patch65 -p1
+%patch66 -p1
+%patch67 -p1
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -429,6 +445,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Sun Oct 09 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-8
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:backport some upstream patches
+
 * Thu Sep 22 2022 renmingshuai<renmingshuai@huawei.com> - 8.8P1-7
 - Type:requirement
 - CVE:NA
