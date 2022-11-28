@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 23
+%global openssh_release 24
 
 Name:           openssh
 Version:        8.2p1
@@ -99,6 +99,7 @@ Patch65:        backport-CVE-2021-28041.patch
 Patch66:        backport-change-convtime-form-returning-long-to-returning-int.patch
 Patch67:        backport-change-types-in-convtime-unit-test-to-int-to-match.patch
 Patch68:        feature-add-SMx-support.patch
+Patch69:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -270,6 +271,7 @@ popd
 %patch66 -p1
 %patch67 -p1
 %patch68 -p1
+%patch69 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -482,6 +484,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.cn> - 8.2P1-24
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:ssh-keygen -Y check-novalidate requires namespace or SEGV
+
 * Fri Sep 9 2022 lvfei<lvfei@kylinos.cn> - 8.2P1-23
 - Type:bugfix
 - CVE:
