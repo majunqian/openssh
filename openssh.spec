@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 6
+%global openssh_release 7
 
 Name:           openssh
 Version:        8.8p1
@@ -90,6 +90,8 @@ Patch58:        bugfix-openssh-fix-sftpserver.patch
 Patch59:        set-sshd-config.patch
 Patch6001:	backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
 Patch60:        feature-add-SMx-support.patch
+Patch61:        backport-upstream-a-little-extra-debugging.patch
+Patch62:        backport-upstream-better-debugging-for-connect_next.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -229,6 +231,8 @@ popd
 %patch59 -p1
 %patch6001 -p1
 %patch60 -p1
+%patch61 -p1
+%patch62 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -430,6 +434,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-7
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:add better debugging
+
 * Wed Nov 2 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-6
 - Type:requirement
 - CVE:NA
