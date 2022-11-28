@@ -6,7 +6,7 @@ HostKeyAlgorithms sm2
 KexAlgorithms sm2-sm3
 MACs hmac-sm3
 Ciphers sm4-ctr
-PubkeyAcceptedKeyTypes sm2
+PubkeyAcceptedAlgorithms sm2
 FingerprintHash sm3
 
 ---
@@ -693,16 +693,16 @@ index f187b67..38a0e97 100644
  for t in ${SSH_KEYTYPES}; do
  	trace "connect via agent using $t key"
  	if [ "$t" = "ssh-dss" ]; then
-+		sed -i "/PubkeyAcceptedKeyTypes/d" $OBJ/ssh_proxy
-+		sed -i "/PubkeyAcceptedKeyTypes/d" $OBJ/sshd_proxy
++		sed -i "/PubkeyAcceptedAlgorithms/d" $OBJ/ssh_proxy
++		sed -i "/PubkeyAcceptedAlgorithms/d" $OBJ/sshd_proxy
  		echo "PubkeyAcceptedAlgorithms +ssh-dss" >> $OBJ/ssh_proxy
  		echo "PubkeyAcceptedAlgorithms +ssh-dss" >> $OBJ/sshd_proxy
  	fi
 +	if [ "$t" = "sm2" ]; then
-+		sed -i "/PubkeyAcceptedKeyTypes/d" $OBJ/ssh_proxy
-+		sed -i "/PubkeyAcceptedKeyTypes/d" $OBJ/sshd_proxy
-+		echo "PubkeyAcceptedKeyTypes +sm2,sm2-cert" >> $OBJ/ssh_proxy
-+		echo "PubkeyAcceptedKeyTypes +sm2,sm2-cert" >> $OBJ/sshd_proxy
++		sed -i "/PubkeyAcceptedAlgorithms/d" $OBJ/ssh_proxy
++		sed -i "/PubkeyAcceptedAlgorithms/d" $OBJ/sshd_proxy
++		echo "PubkeyAcceptedAlgorithms +sm2,sm2-cert" >> $OBJ/ssh_proxy
++		echo "PubkeyAcceptedAlgorithms +sm2,sm2-cert" >> $OBJ/sshd_proxy
 +	fi
 +
  	${SSH} -F $OBJ/ssh_proxy -i $OBJ/$t-agent.pub -oIdentitiesOnly=yes \
