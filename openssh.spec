@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 13
+%global openssh_release 14
 
 Name:           openssh
 Version:        8.8p1
@@ -104,6 +104,7 @@ Patch71:        openssh-Add-sw64-architecture.patch
 Patch72:        backport-upstream-a-little-extra-debugging.patch
 Patch73:        backport-upstream-better-debugging-for-connect_next.patch
 Patch74:        add-loongarch.patch
+Patch75:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -256,6 +257,7 @@ popd
 %patch72 -p1
 %patch73 -p1
 %patch74 -p1
+%patch75 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -457,6 +459,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Dec 16 2022 renmingshuai <renmingshuai@huawei.com> - 8.8p1-14
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:Fix ssh-keygen -Y check novalidate requires name
+
 * Mon Nov 28 2022 zhaozhen <zhaozhen@loongson.cn> - 8.8p1-13
 - Type:feature
 - CVE:NA
