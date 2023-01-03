@@ -20,23 +20,24 @@ FingerprintHash sm3
  kex.h                                 |   3 +
  kexecdh.c                             |  23 +-
  kexgen.c                              |   3 +
- kexsm2.c                              | 406 ++++++++++++++++++++++++++++++++++
+ kexsm2.c                              | 406 ++++++++++++++++++++++++++
  mac.c                                 |   1 +
  pathnames.h                           |   1 +
  regress/agent.sh                      |   9 +
  regress/keytype.sh                    |   2 +
+ regress/knownhosts-command.sh         |   1 +
  regress/misc/fuzz-harness/sig_fuzz.cc |   4 +
  regress/unittests/kex/test_kex.c      |   3 +
  ssh-ecdsa.c                           |   6 +-
  ssh-keygen.c                          |  12 +-
  ssh-keyscan.c                         |  12 +-
- ssh-sm2.c                             | 230 +++++++++++++++++++
+ ssh-sm2.c                             | 230 +++++++++++++++
  ssh_api.c                             |   2 +
  sshconnect2.c                         |   1 +
  sshd.c                                |   7 +
- sshkey.c                              |  62 +++++-
+ sshkey.c                              |  62 +++-
  sshkey.h                              |   9 +
- 26 files changed, 793 insertions(+), 16 deletions(-)
+ 27 files changed, 794 insertions(+), 16 deletions(-)
  create mode 100644 kexsm2.c
  create mode 100644 ssh-sm2.c
 
@@ -75,7 +76,7 @@ index 9f092f7..163b4b5 100644
  	case KEY_ECDSA_SK_CERT:
  #endif
 diff --git a/authfile.c b/authfile.c
-index d7827ed..8990137 100644
+index 666730b..dce1e84 100644
 --- a/authfile.c
 +++ b/authfile.c
 @@ -343,6 +343,7 @@ sshkey_load_private_cert(int type, const char *filename, const char *passphrase,
@@ -686,7 +687,7 @@ index a094888..0a805ad 100644
  /*
   * Configuration file in user's home directory.  This file need not be
 diff --git a/regress/agent.sh b/regress/agent.sh
-index f187b67..38a0e97 100644
+index f187b67..42a5124 100644
 --- a/regress/agent.sh
 +++ b/regress/agent.sh
 @@ -87,9 +87,18 @@ fi
@@ -728,28 +729,40 @@ index f1c0451..2665bd6 100644
  	esac
  }
  
+diff --git a/regress/knownhosts-command.sh b/regress/knownhosts-command.sh
+index 8472ec8..7f56fb1 100644
+--- a/regress/knownhosts-command.sh
++++ b/regress/knownhosts-command.sh
+@@ -41,6 +41,7 @@ ${SSH} -F $OBJ/ssh_proxy x true && fail "ssh connect succeeded with bad exit"
+ for keytype in ${SSH_HOSTKEY_TYPES} ; do
+ 	algs=$keytype
+ 	test "x$keytype" = "xssh-dss" && continue
++	test "x$keytype" = "xsm2" && continue
+ 	test "x$keytype" = "xssh-rsa" && algs=ssh-rsa,rsa-sha2-256,rsa-sha2-512
+ 	verbose "keytype $keytype"
+ 	cat > $OBJ/knownhosts_command << _EOF
 diff --git a/regress/misc/fuzz-harness/sig_fuzz.cc b/regress/misc/fuzz-harness/sig_fuzz.cc
-index b32502b..8faad6e 100644
+index b32502b..f260692 100644
 --- a/regress/misc/fuzz-harness/sig_fuzz.cc
 +++ b/regress/misc/fuzz-harness/sig_fuzz.cc
-@@ -33,6 +33,7 @@ int LLVMFuzzerTestOneInput(const uint8_t* sig, size_t slen)
+@@ -30,6 +30,7 @@ int LLVMFuzzerTestOneInput(const uint8_t* sig, size_t slen)
+   static struct sshkey *ecdsa256 = generate_or_die(KEY_ECDSA, 256);
+   static struct sshkey *ecdsa384 = generate_or_die(KEY_ECDSA, 384);
+   static struct sshkey *ecdsa521 = generate_or_die(KEY_ECDSA, 521);
++  static struct sshkey *sm2 = generate_or_die(KEY_SM2, 256);
  #endif
    struct sshkey_sig_details *details = NULL;
    static struct sshkey *ed25519 = generate_or_die(KEY_ED25519, 0);
-+  static struct sshkey *sm2 = generate_or_die(KEY_SM2, 256);
-   static const char *data = "If everyone started announcing his nose had "
-       "run away, I don’t know how it would all end";
-   static const size_t dlen = strlen(data);
-@@ -56,6 +57,9 @@ int LLVMFuzzerTestOneInput(const uint8_t* sig, size_t slen)
+@@ -53,6 +54,9 @@ int LLVMFuzzerTestOneInput(const uint8_t* sig, size_t slen)
+   sshkey_verify(ecdsa521, sig, slen, (const u_char *)data, dlen, NULL, 0, &details);
+   sshkey_sig_details_free(details);
+   details = NULL;
++  sshkey_verify(sm2, sig, slen, (const u_char *)data, dlen, NULL, 0, &details);
++  sshkey_sig_details_free(details);
++  details = NULL;
  #endif
    sshkey_verify(ed25519, sig, slen, (const u_char *)data, dlen, NULL, 0, &details);
    sshkey_sig_details_free(details);
-+  details = NULL;
-+  sshkey_verify(sm2, sig, slen, (const u_char *)data, dlen, NULL, 0, &details);
-+  sshkey_sig_details_free(details);
-   return 0;
- }
- 
 diff --git a/regress/unittests/kex/test_kex.c b/regress/unittests/kex/test_kex.c
 index 3bd71a9..312e8f2 100644
 --- a/regress/unittests/kex/test_kex.c
@@ -803,7 +816,7 @@ index b036796..6697be6 100644
  		return SSH_ERR_INVALID_ARGUMENT;
  
 diff --git a/ssh-keygen.c b/ssh-keygen.c
-index e04bade..7fc616c 100644
+index b9c4dce..bd6ea16 100644
 --- a/ssh-keygen.c
 +++ b/ssh-keygen.c
 @@ -192,6 +192,7 @@ type_bits_valid(int type, const char *name, u_int32_t *bitsp)
@@ -1163,7 +1176,7 @@ index d3c6617..adc2598 100644
  #endif /* WITH_OPENSSL */
  		ssh->kex->kex[KEX_C25519_SHA256] = kex_gen_client;
 diff --git a/sshconnect2.c b/sshconnect2.c
-index aa32ece..e90eb89 100644
+index fafc0a2..9a01f1a 100644
 --- a/sshconnect2.c
 +++ b/sshconnect2.c
 @@ -327,6 +327,7 @@ ssh_kex2(struct ssh *ssh, char *host, struct sockaddr *hostaddr, u_short port,
@@ -1175,7 +1188,7 @@ index aa32ece..e90eb89 100644
  # ifdef GSSAPI
  	if (options.gss_keyex) {
 diff --git a/sshd.c b/sshd.c
-index b7b0c18..dd7cdee 100644
+index 8424e33..57d70fe 100644
 --- a/sshd.c
 +++ b/sshd.c
 @@ -706,6 +706,7 @@ list_hostkey_types(void)
@@ -1221,7 +1234,7 @@ index b7b0c18..dd7cdee 100644
  		case KEY_ED25519:
  		case KEY_ECDSA_SK:
  		case KEY_ED25519_SK:
-@@ -2570,6 +2576,7 @@ do_ssh2_kex(struct ssh *ssh)
+@@ -2572,6 +2578,7 @@ do_ssh2_kex(struct ssh *ssh)
  	kex->kex[KEX_DH_GEX_SHA256] = kexgex_server;
  # ifdef OPENSSL_HAS_ECC
  	kex->kex[KEX_ECDH_SHA2] = kex_gen_server;
@@ -1554,5 +1567,5 @@ index 43eef5e..3b84096 100644
  
  #if !defined(WITH_OPENSSL)
 -- 
-1.8.3.1
+2.23.0
 

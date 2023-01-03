@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 15
+%global openssh_release 16
 
 Name:           openssh
 Version:        8.8p1
@@ -106,6 +106,9 @@ Patch73:        backport-upstream-better-debugging-for-connect_next.patch
 Patch74:        add-loongarch.patch
 Patch75:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.patch
 Patch76:        backport-upstream-avoid-integer-overflow-of-auth-attempts-har.patch
+Patch77:        backport-Skip-scp3-test-if-there-s-no-scp-on-remote-path.patch
+Patch78:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
+Patch79:        skip-tests-for-C-if-there-is-no-openssl-on-local-pat.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -260,6 +263,9 @@ popd
 %patch74 -p1
 %patch75 -p1
 %patch76 -p1
+%patch77 -p1
+%patch78 -p1
+%patch79 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -331,10 +337,7 @@ make
 popd
 
 %check
-#to run tests use "--with check"
-%if %{?_with_check:1}%{!?_with_check:0}
 make tests
-%endif
 
 %install
 mkdir -p -m755 $RPM_BUILD_ROOT%{_sysconfdir}/ssh
@@ -461,6 +464,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Jan 03 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-16
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix test failure and always make tests
+
 * Thu Dec 29 2022 renmingshuai <renmingshuai@huawei.com> - 8.8p1-15
 - Type:bugfix
 - CVE:NA
