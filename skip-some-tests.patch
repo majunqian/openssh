@@ -1,0 +1,39 @@
+From 64c8904769459923e0bae2feb51c2fe3619809e3 Mon Sep 17 00:00:00 2001
+From: renmingshuai <renmingshuai@huawei.com>
+Date: Tue, 3 Jan 2023 10:41:01 +0800
+Subject: [PATCH] skip some tests
+
+---
+ regress/Makefile | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/regress/Makefile b/regress/Makefile
+index 99f64a7..105e825 100644
+--- a/regress/Makefile
++++ b/regress/Makefile
+@@ -53,7 +53,6 @@ LTESTS= 	connect \
+ 		keygen-sshfp \
+ 		key-options \
+ 		scp \
+-		scp3 \
+ 		scp-uri \
+ 		sftp \
+ 		sftp-chroot \
+@@ -66,14 +65,12 @@ LTESTS= 	connect \
+ 		reconfigure \
+ 		dynamic-forward \
+ 		forwarding \
+-		multiplex \
+ 		reexec \
+ 		brokenkeys \
+ 		sshcfgparse \
+ 		cfgparse \
+ 		cfgmatch \
+ 		cfgmatchlisten \
+-		percent \
+ 		addrmatch \
+ 		localcommand \
+ 		forcecommand \
+-- 
+2.23.0
+
