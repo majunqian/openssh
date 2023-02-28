@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 17
+%global openssh_release 18
 
 Name:           openssh
 Version:        8.8p1
@@ -81,15 +81,13 @@ Patch50:        backport-openssh-8.2p1-x11-without-ipv6.patch
 Patch51:        backport-openssh-8.0p1-keygen-strip-doseol.patch
 Patch52:        backport-openssh-8.0p1-preserve-pam-errors.patch
 Patch53:        backport-openssh-8.7p1-scp-kill-switch.patch
-
 Patch54:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
 Patch55:        bugfix-openssh-6.6p1-log-usepam-no.patch
 Patch56:        bugfix-openssh-add-option-check-username-splash.patch
 Patch57:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
 Patch58:        bugfix-openssh-fix-sftpserver.patch
 Patch59:        set-sshd-config.patch
-
-Patch6001:	backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
+Patch60:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
 Patch61:        add-strict-scp-check-for-CVE-2020-15778.patch
 Patch62:        feature-add-SMx-support.patch
 Patch63:        backport-upstream-if-sshpkt-functions-fail-then-password-is-n.patch
@@ -110,6 +108,7 @@ Patch77:        backport-Skip-scp3-test-if-there-s-no-scp-on-remote-path.patch
 Patch78:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
 Patch79:        skip-tests-for-C-if-there-is-no-openssl-on-local-pat.patch
 Patch80:        backport-upstream-CVE-2023-25136-fix-double-free-caused.patch
+Patch81:        set-ssh-config.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -247,7 +246,7 @@ popd
 %patch57 -p1
 %patch58 -p1
 %patch59 -p1
-%patch6001 -p1
+%patch60 -p1
 %patch61 -p1
 %patch62 -p1
 %patch63 -p1
@@ -268,6 +267,7 @@ popd
 %patch78 -p1
 %patch79 -p1
 %patch80 -p1
+%patch81 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -356,7 +356,6 @@ install -d $RPM_BUILD_ROOT%{_libexecdir}/openssh
 install -m644 %{SOURCE2} $RPM_BUILD_ROOT/etc/pam.d/sshd
 install -m644 %{SOURCE6} $RPM_BUILD_ROOT/etc/pam.d/ssh-keycat
 install -m644 %{SOURCE7} $RPM_BUILD_ROOT/etc/sysconfig/sshd
-install -m644 ssh_config_redhat $RPM_BUILD_ROOT/etc/ssh/ssh_config.d/05-redhat.conf
 install -d -m755 $RPM_BUILD_ROOT/%{_unitdir}
 install -m644 %{SOURCE9} $RPM_BUILD_ROOT/%{_unitdir}/sshd@.service
 install -m644 %{SOURCE10} $RPM_BUILD_ROOT/%{_unitdir}/sshd.socket
@@ -415,7 +414,6 @@ getent passwd sshd >/dev/null || \
 %attr(0755,root,root) %{_bindir}/ssh
 %attr(0755,root,root) %{_bindir}/scp
 %attr(0644,root,root) %config(noreplace) %{_sysconfdir}/ssh/ssh_config
-%attr(0644,root,root) %config(noreplace) %{_sysconfdir}/ssh/ssh_config.d/05-redhat.conf
 %attr(0755,root,root) %{_bindir}/ssh-agent
 %attr(0755,root,root) %{_bindir}/ssh-add
 %attr(0755,root,root) %{_bindir}/ssh-keyscan
@@ -466,6 +464,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Feb 28 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-18
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:set default ssh_config
+
 * Mon Feb 06 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-17
 - Type:CVE
 - CVE:CVE-2023-25136
