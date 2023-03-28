@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 18
+%global openssh_release 19
 
 Name:           openssh
 Version:        8.8p1
@@ -106,9 +106,27 @@ Patch75:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.pa
 Patch76:        backport-upstream-avoid-integer-overflow-of-auth-attempts-har.patch
 Patch77:        backport-Skip-scp3-test-if-there-s-no-scp-on-remote-path.patch
 Patch78:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
-Patch79:        skip-tests-for-C-if-there-is-no-openssl-on-local-pat.patch
-Patch80:        backport-upstream-CVE-2023-25136-fix-double-free-caused.patch
-Patch81:        set-ssh-config.patch
+Patch79:        backport-upstream-CVE-2023-25136-fix-double-free-caused.patch
+Patch80:        set-ssh-config.patch
+Patch81:        backport-upstream-honour-user-s-umask-if-it-is-more-restricti.patch
+Patch82:        backport-upstream-use-correct-type-with-sizeof-ok-djm.patch
+Patch83:        backport-Defer-seed_rng-until-after-closefrom-call.patch
+Patch84:        backport-upstream-Handle-dynamic-remote-port-forwarding-in-es.patch
+Patch85:        backport-upstream-The-idiomatic-way-of-coping-with-signed-cha.patch
+Patch86:        backport-upstream-Clear-signal-mask-early-in-main-sshd-may-ha.patch
+Patch87:        backport-upstream-fix-bug-in-PermitRemoteOpen-which-caused-it.patch
+Patch88:        backport-upstream-regression-test-for-PermitRemoteOpen.patch
+Patch89:        backport-upstream-Copy-bytes-from-the_banana-rather-than-bana.patch
+Patch90:        backport-upstream-When-OpenSSL-is-not-available-skip-parts-of.patch
+Patch91:        backport-don-t-test-IPv6-addresses-if-platform-lacks-support.patch
+Patch92:        backport-upstream-avoid-printf-s-NULL-if-using-ssh.patch
+Patch93:        backport-upstream-Add-scp-s-path-to-test-sshd-s-PATH.patch
+Patch94:        backport-upstream-Instead-of-skipping-the-all-tokens-test-if-.patch
+Patch95:        backport-upstream-Shell-syntax-fix.-From-ren-mingshuai-vi-git.patch
+Patch96:        backport-Allow-writev-is-seccomp-sandbox.patch
+Patch97:        backport-upstream-Ensure-that-there-is-a-terminating-newline-.patch
+Patch98:        backport-upstream-test-compat_kex_proposal-by-dtucker.patch
+Patch99:        backport-adapt-compat_kex_proposal-test-to-portable.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -268,6 +286,24 @@ popd
 %patch79 -p1
 %patch80 -p1
 %patch81 -p1
+%patch82 -p1
+%patch83 -p1
+%patch84 -p1
+%patch85 -p1
+%patch86 -p1
+%patch87 -p1
+%patch88 -p1
+%patch89 -p1
+%patch90 -p1
+%patch91 -p1
+%patch92 -p1
+%patch93 -p1
+%patch94 -p1
+%patch95 -p1
+%patch96 -p1
+%patch97 -p1
+%patch98 -p1
+%patch99 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -464,6 +500,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Sat Mar 18 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-19
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:backport some upstream patches
+
 * Tue Feb 28 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-18
 - Type:bugfix
 - CVE:NA
