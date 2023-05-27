@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 19
+%global openssh_release 20
 
 Name:           openssh
 Version:        8.8p1
@@ -500,6 +500,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Sat May 27 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-20
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix environment variable
+
 * Sat Mar 18 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-19
 - Type:bugfix
 - CVE:NA
