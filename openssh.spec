@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 19
+%global openssh_release 20
 
 Name:           openssh
 Version:        8.8p1
@@ -340,10 +340,7 @@ make
 popd
 
 %check
-#to run tests use "--with check"
-%if %{?_with_check:1}%{!?_with_check:0}
 make tests
-%endif
 
 %install
 mkdir -p -m755 $RPM_BUILD_ROOT%{_sysconfdir}/ssh
@@ -468,6 +465,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Jun 13 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-20
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix misspeling and enable dt tests
+
 * Sat May 27 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-19
 - Type:bugfix
 - CVE:NA
