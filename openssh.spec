@@ -6,10 +6,10 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 6
+%global openssh_release 1
 
 Name:           openssh
-Version:        9.1p1
+Version:        9.3p1
 Release:        %{openssh_release}
 URL:            http://www.openssh.com/portable.html
 License:        BSD
@@ -30,7 +30,8 @@ Source11:       sshd-keygen
 Source12:       sshd.tmpfiles
 Source13:       sshd-keygen.target
 Source14:       ssh-agent.service
-Source15:       ssh-keygen-bash-completion.sh
+Source15:       ssh-agent.socket
+Source16:       ssh-keygen-bash-completion.sh
 Patch0:         openssh-6.7p1-coverity.patch
 Patch1:         openssh-7.6p1-audit.patch
 Patch2:         openssh-7.1p2-audit-race-condition.patch
@@ -40,77 +41,63 @@ Patch5:         pam_ssh_agent_auth-0.9.2-visibility.patch
 Patch6:         pam_ssh_agent_auth-0.9.3-agent_structure.patch
 Patch7:         pam_ssh_agent_auth-0.10.2-compat.patch
 Patch8:         pam_ssh_agent_auth-0.10.2-dereference.patch
-Patch9:         openssh-7.8p1-role-mls.patch
-Patch10:        openssh-6.6p1-privsep-selinux.patch
-Patch12:        openssh-6.6p1-keycat.patch
-Patch13:        openssh-6.6p1-allow-ip-opts.patch
-Patch15:        openssh-5.9p1-ipv6man.patch
-Patch16:        openssh-5.8p2-sigpipe.patch
-Patch17:        openssh-7.2p2-x11.patch
-Patch19:        openssh-5.1p1-askpass-progress.patch
-Patch20:        openssh-4.3p2-askpass-grab-info.patch
-Patch21:        openssh-7.7p1.patch
-Patch22:        openssh-7.8p1-UsePAM-warning.patch
-Patch26:        openssh-8.0p1-gssapi-keyex.patch
-Patch27:        openssh-6.6p1-force_krb.patch
-Patch28:        openssh-6.6p1-GSSAPIEnablek5users.patch
-Patch29:        openssh-7.7p1-gssapi-new-unique.patch
-Patch30:        openssh-7.2p2-k5login_directory.patch
-Patch31:        openssh-6.6p1-kuserok.patch
-Patch32:        openssh-6.4p1-fromto-remote.patch
-Patch33:        openssh-6.6.1p1-selinux-contexts.patch
-Patch34:        openssh-6.6.1p1-log-in-chroot.patch
-Patch35:        openssh-6.6.1p1-scp-non-existing-directory.patch
-Patch36:        openssh-6.8p1-sshdT-output.patch
-Patch37:        openssh-6.7p1-sftp-force-permission.patch
-Patch38:        openssh-7.2p2-s390-closefrom.patch
-Patch39:        openssh-7.3p1-x11-max-displays.patch
-Patch40:        openssh-7.4p1-systemd.patch
-Patch41:        openssh-7.6p1-cleanup-selinux.patch
-Patch42:        openssh-7.5p1-sandbox.patch
-Patch43:        openssh-8.0p1-pkcs11-uri.patch
-Patch44:        openssh-7.8p1-scp-ipv6.patch
-Patch46:        openssh-8.0p1-crypto-policies.patch
-Patch47:        openssh-8.0p1-openssl-evp.patch
-Patch48:        openssh-8.0p1-openssl-kdf.patch
-Patch49:        openssh-8.2p1-visibility.patch
-Patch50:        openssh-8.2p1-x11-without-ipv6.patch
-Patch51:        openssh-8.0p1-keygen-strip-doseol.patch
-Patch52:        openssh-8.0p1-preserve-pam-errors.patch
-Patch53:        openssh-8.7p1-scp-kill-switch.patch
-Patch54:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
-Patch56:        bugfix-openssh-add-option-check-username-splash.patch
-Patch57:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
-Patch58:        bugfix-openssh-fix-sftpserver.patch
-Patch59:        set-sshd-config.patch
-Patch60:        feature-add-SMx-support.patch
-Patch63:        add-loongarch.patch
-Patch65:        openssh-Add-sw64-architecture.patch
+Patch9:         pam_ssh_agent_auth-0.10.4-rsasha2.patch
+Patch10:        pam_ssh_agent-configure-c99.patch
+Patch11:        openssh-7.8p1-role-mls.patch
+Patch12:        openssh-6.6p1-privsep-selinux.patch
+Patch14:        openssh-6.6p1-keycat.patch
+Patch15:        openssh-6.6p1-allow-ip-opts.patch
+Patch17:        openssh-5.9p1-ipv6man.patch
+Patch18:        openssh-5.8p2-sigpipe.patch
+Patch19:        openssh-7.2p2-x11.patch
+Patch21:        openssh-5.1p1-askpass-progress.patch
+Patch22:        openssh-4.3p2-askpass-grab-info.patch
+Patch23:        openssh-7.7p1.patch
+Patch24:        openssh-7.8p1-UsePAM-warning.patch
+Patch28:        openssh-8.0p1-gssapi-keyex.patch
+Patch29:        openssh-6.6p1-force_krb.patch
+Patch30:        openssh-6.6p1-GSSAPIEnablek5users.patch
+Patch31:        openssh-7.7p1-gssapi-new-unique.patch
+Patch32:        openssh-7.2p2-k5login_directory.patch
+Patch33:        openssh-6.6p1-kuserok.patch
+Patch34:        openssh-6.4p1-fromto-remote.patch
+Patch35:        openssh-6.6.1p1-selinux-contexts.patch
+Patch36:        openssh-6.6.1p1-log-in-chroot.patch
+Patch37:        openssh-6.6.1p1-scp-non-existing-directory.patch
+Patch38:        openssh-6.8p1-sshdT-output.patch
+Patch39:        openssh-6.7p1-sftp-force-permission.patch
+Patch40:        openssh-7.2p2-s390-closefrom.patch
+Patch41:        openssh-7.3p1-x11-max-displays.patch
+Patch42:        openssh-7.4p1-systemd.patch
+Patch43:        openssh-7.6p1-cleanup-selinux.patch
+Patch44:        openssh-7.5p1-sandbox.patch
+Patch45:        openssh-8.0p1-pkcs11-uri.patch
+Patch46:        openssh-7.8p1-scp-ipv6.patch
+Patch48:        openssh-8.0p1-crypto-policies.patch
+Patch49:        openssh-9.3p1-merged-openssl-evp.patch
+Patch50:        openssh-8.0p1-openssl-kdf.patch
+Patch51:        openssh-8.2p1-visibility.patch
+Patch52:        openssh-8.2p1-x11-without-ipv6.patch
+Patch53:        openssh-8.0p1-keygen-strip-doseol.patch
+Patch54:        openssh-8.0p1-preserve-pam-errors.patch
+Patch55:        openssh-8.7p1-scp-kill-switch.patch
+Patch56:        openssh-8.7p1-recursive-scp.patch
+Patch57:        openssh-8.7p1-minrsabits.patch
+Patch58:        openssh-8.7p1-ibmca.patch
+Patch60:        openssh-8.7p1-ssh-manpage.patch
+Patch61:        openssh-8.7p1-negotiate-supported-algs.patch
+Patch65:        openssh-9.3p1-upstream-cve-2023-38408.patch
+Patch66:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
+Patch67:        bugfix-openssh-add-option-check-username-splash.patch
+Patch68:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
+Patch69:        bugfix-openssh-fix-sftpserver.patch
+Patch70:        set-sshd-config.patch
+Patch71:        feature-add-SMx-support.patch
+Patch72:        add-loongarch.patch
+Patch73:        openssh-Add-sw64-architecture.patch
 Patch74:        add-strict-scp-check-for-CVE-2020-15778.patch
-Patch77:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
-Patch78:        backport-upstream-CVE-2023-25136-fix-double-free-caused.patch
-Patch79:        set-ssh-config.patch
-Patch80:        backport-upstream-honour-user-s-umask-if-it-is-more-restricti.patch
-Patch81:        backport-upstream-use-correct-type-with-sizeof-ok-djm.patch
-Patch82:        backport-Defer-seed_rng-until-after-closefrom-call.patch
-Patch83:        backport-upstream-Handle-dynamic-remote-port-forwarding-in-es.patch
-Patch84:        backport-upstream-The-idiomatic-way-of-coping-with-signed-cha.patch
-Patch85:        backport-upstream-Clear-signal-mask-early-in-main-sshd-may-ha.patch
-Patch86:        backport-upstream-fix-bug-in-PermitRemoteOpen-which-caused-it.patch
-Patch87:        backport-upstream-regression-test-for-PermitRemoteOpen.patch
-Patch88:        backport-upstream-Copy-bytes-from-the_banana-rather-than-bana.patch
-Patch89:        backport-upstream-When-OpenSSL-is-not-available-skip-parts-of.patch
-Patch90:        backport-don-t-test-IPv6-addresses-if-platform-lacks-support.patch
-Patch91:        backport-upstream-avoid-printf-s-NULL-if-using-ssh.patch
-Patch92:        backport-upstream-Add-scp-s-path-to-test-sshd-s-PATH.patch
-Patch93:        backport-upstream-Instead-of-skipping-the-all-tokens-test-if-.patch
-Patch94:        backport-upstream-Shell-syntax-fix.-From-ren-mingshuai-vi-git.patch
-Patch95:        backport-Allow-writev-is-seccomp-sandbox.patch
-Patch96:        backport-upstream-Ensure-that-there-is-a-terminating-newline-.patch
-Patch97:        backport-upstream-when-restoring-non-blocking-mode-to-stdio-f.patch
-Patch98:        backport-upstream-test-compat_kex_proposal-by-dtucker.patch
-Patch99:        backport-adapt-compat_kex_proposal-test-to-portable.patch
-Patch100:       backport-upstream-Move-scp-path-setting-to-a-helper-function.patch
+Patch75:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
+Patch77:        set-ssh-config.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -193,84 +180,71 @@ pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
 %patch7 -p2 -b .psaa-compat
 %patch6 -p2 -b .psaa-agent
 %patch8 -p2 -b .psaa-deref
+%patch9 -p2 -b .rsasha2
+%patch10 -p1 -b .psaa-configure-c99
 # Remove duplicate headers and library files
 rm -f $(cat %{SOURCE4})
 popd
 
-%patch9 -p1 -b .role-mls
-%patch10 -p1 -b .privsep-selinux
-%patch12 -p1 -b .keycat
-%patch13 -p1 -b .ip-opts
-%patch15 -p1 -b .ipv6man
-%patch16 -p1 -b .sigpipe
-%patch17 -p1 -b .x11
-%patch19 -p1 -b .progress
-%patch20 -p1 -b .grab-info
-%patch21 -p1
-%patch22 -p1 -b .log-usepam-no
-%patch26 -p1 -b .gsskex
-%patch27 -p1 -b .force_krb
-%patch29 -p1 -b .ccache_name
-%patch30 -p1 -b .k5login
-%patch31 -p1 -b .kuserok
-%patch32 -p1 -b .fromto-remote
-%patch33 -p1 -b .contexts
-%patch34 -p1 -b .log-in-chroot
-%patch35 -p1 -b .scp
-%patch28 -p1 -b .GSSAPIEnablek5users
-%patch36 -p1 -b .sshdt
-%patch37 -p1 -b .sftp-force-mode
-%patch38 -p1 -b .s390-dev
-%patch39 -p1 -b .x11max
-%patch40 -p1 -b .systemd
-%patch41 -p1 -b .refactor
-%patch42 -p1 -b .sandbox
-%patch43 -p1 -b .pkcs11-uri
-%patch44 -p1 -b .scp-ipv6
-%patch46 -p1 -b .crypto-policies
-%patch47 -p1 -b .openssl-evp
-%patch48 -p1 -b .openssl-kdf
-%patch49 -p1 -b .visibility
-%patch50 -p1 -b .x11-ipv6
-%patch51 -p1 -b .keygen-strip-doseol
-%patch52 -p1 -b .preserve-pam-errors
-%patch53 -p1 -b .kill-scp
+%patch11 -p1 -b .role-mls
+%patch12 -p1 -b .privsep-selinux
+%patch14 -p1 -b .keycat
+%patch15 -p1 -b .ip-opts
+%patch17 -p1 -b .ipv6man
+%patch18 -p1 -b .sigpipe
+%patch19 -p1 -b .x11
+%patch21 -p1 -b .progress
+%patch22 -p1 -b .grab-info
+%patch23 -p1
+%patch24 -p1 -b .log-usepam-no
+%patch28 -p1 -b .gsskex
+%patch29 -p1 -b .force_krb
+%patch31 -p1 -b .ccache_name
+%patch32 -p1 -b .k5login
+%patch33 -p1 -b .kuserok
+%patch34 -p1 -b .fromto-remote
+%patch35 -p1 -b .contexts
+%patch36 -p1 -b .log-in-chroot
+%patch37 -p1 -b .scp
+%patch30 -p1 -b .GSSAPIEnablek5users
+%patch38 -p1 -b .sshdt
+%patch39 -p1 -b .sftp-force-mode
+%patch40 -p1 -b .s390-dev
+%patch41 -p1 -b .x11max
+%patch42 -p1 -b .systemd
+%patch43 -p1 -b .refactor
+%patch44 -p1 -b .sandbox
+%patch45 -p1 -b .pkcs11-uri
+%patch46 -p1 -b .scp-ipv6
+%patch48 -p1 -b .crypto-policies
+%patch49 -p1 -b .openssl-evp
+%patch50 -p1 -b .openssl-kdf
+%patch51 -p1 -b .visibility
+%patch52 -p1 -b .x11-ipv6
+%patch53 -p1 -b .keygen-strip-doseol
+%patch54 -p1 -b .preserve-pam-errors
+%patch55 -p1 -b .kill-scp
+%patch56 -p1 -b .scp-sftpdirs
+%patch57 -p1 -b .minrsabits
+%patch58 -p1 -b .ibmca
+%patch60 -p1 -b .ssh-manpage
+%patch61 -p1 -b .negotiate-supported-algs
+%patch65 -p1 -b .cve-2023-38408
 %patch1 -p1 -b .audit
 %patch2 -p1 -b .audit-race
 %patch0 -p1 -b .coverity
-%patch54 -p1
-%patch56 -p1
-%patch57 -p1
-%patch58 -p1
-%patch59 -p1
-%patch60 -p1
-%patch63 -p1
-%patch65 -p1
+
+%patch66 -p1
+%patch67 -p1
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
+%patch71 -p1
+%patch72 -p1
+%patch73 -p1
 %patch74 -p1
+%patch75 -p1
 %patch77 -p1
-%patch78 -p1
-%patch79 -p1
-%patch80 -p1
-%patch81 -p1
-%patch82 -p1
-%patch83 -p1
-%patch84 -p1
-%patch85 -p1
-%patch86 -p1
-%patch87 -p1
-%patch88 -p1
-%patch89 -p1
-%patch90 -p1
-%patch91 -p1
-%patch92 -p1
-%patch93 -p1
-%patch94 -p1
-%patch95 -p1
-%patch96 -p1
-%patch97 -p1
-%patch98 -p1
-%patch99 -p1
-%patch100 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -367,12 +341,13 @@ install -m644 %{SOURCE10} $RPM_BUILD_ROOT/%{_unitdir}/sshd-keygen@.service
 install -m644 %{SOURCE13} $RPM_BUILD_ROOT/%{_unitdir}/sshd-keygen.target
 install -d -m755 $RPM_BUILD_ROOT/%{_userunitdir}
 install -m644 %{SOURCE14} $RPM_BUILD_ROOT/%{_userunitdir}/ssh-agent.service
+install -m644 %{SOURCE15} $RPM_BUILD_ROOT/%{_userunitdir}/ssh-agent.socket
 install -m744 %{SOURCE11} $RPM_BUILD_ROOT/%{_libexecdir}/openssh/sshd-keygen
 install -m755 contrib/ssh-copy-id $RPM_BUILD_ROOT%{_bindir}/
 install contrib/ssh-copy-id.1 $RPM_BUILD_ROOT%{_mandir}/man1/
 install -m644 -D %{SOURCE12} $RPM_BUILD_ROOT%{_tmpfilesdir}/%{name}.conf
 install contrib/gnome-ssh-askpass $RPM_BUILD_ROOT%{_libexecdir}/openssh/gnome-ssh-askpass
-install -m644 %{SOURCE15} $RPM_BUILD_ROOT/etc/bash_completion.d/ssh-keygen-bash-completion.sh
+install -m644 %{SOURCE16} $RPM_BUILD_ROOT/etc/bash_completion.d/ssh-keygen-bash-completion.sh
 
 ln -s gnome-ssh-askpass $RPM_BUILD_ROOT%{_libexecdir}/openssh/ssh-askpass
 install -m 755 -d $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
@@ -403,6 +378,14 @@ getent passwd sshd >/dev/null || \
 %postun server
 %systemd_postun_with_restart sshd.service
 
+%post clients
+%systemd_user_post ssh-agent.service
+%systemd_user_post ssh-agent.target
+
+%preun clients
+%systemd_user_preun ssh-agent.service
+%systemd_user_preun ssh-agent.target
+
 %files
 %license LICENCE
 %doc CREDITS README.platform
@@ -424,7 +407,8 @@ getent passwd sshd >/dev/null || \
 %attr(0755,root,root) %{_bindir}/ssh-copy-id
 %attr(0755,root,root) %{_libexecdir}/openssh/ssh-pkcs11-helper
 %attr(0755,root,root) %{_libexecdir}/openssh/ssh-sk-helper
-%attr(0755,root,root) %{_userunitdir}/ssh-agent.service
+%attr(0644,root,root) %{_userunitdir}/ssh-agent.service
+%attr(0644,root,root) %{_userunitdir}/ssh-agent.socket
 
 %files server
 %dir %attr(0711,root,root) %{_var}/empty/sshd
@@ -467,6 +451,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.com> - 9.3p1-1
+- Type:requirement
+- CVE:NA
+- SUG:NA
+- DESC:update to 9.3p1
+
 * Tue Jun 13 2023 renmingshuai<renmingshuai@huawei.com> - 9.1p1-6
 - Type:bugfix
 - CVE:NA

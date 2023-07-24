@@ -91,7 +91,7 @@ diff -up openssh-7.4p1/gss-serv-krb5.c.kuserok openssh-7.4p1/gss-serv-krb5.c
 + * configuring krb5.conf or using a suitable plugin to meet the needs of the
 + * given environment.
 + *
-+ * The Fedora and RHEL version of openssh contain two patches which modify the
++ * The openEuler version of openssh contain two patches which modify the
 + * access control behavior:
 + *  - openssh-6.6p1-kuserok.patch
 + *  - openssh-6.6p1-force_krb.patch
@@ -106,8 +106,8 @@ diff -up openssh-7.4p1/gss-serv-krb5.c.kuserok openssh-7.4p1/gss-serv-krb5.c
 + * rejected. Nevertheless the patch ignores the fact that krb5_kuserok() does
 + * no only check .k5login but other sources as well and checking .k5login can
 + * be disabled for all applications in krb5.conf as well. With this new
-+ * option KerberosUseKuserok set to 'no' (and this is the default for RHEL7
-+ * and Fedora 21) openssh can only use krb5_aname_to_localname() with the
++ * option KerberosUseKuserok set to 'no' (and this is the default for
++ * openEuler) openssh can only use krb5_aname_to_localname() with the
 + * restrictions mentioned above.
 + *
 + * openssh-6.6p1-force_krb.patch adds a ksu like behaviour to ssh, i.e. when
@@ -196,11 +196,11 @@ diff -up openssh-7.4p1/servconf.c.kuserok openssh-7.4p1/servconf.c
 	sPort, sHostKeyFile, sLoginGraceTime,
 	sPermitRootLogin, sLogFacility, sLogLevel, sLogVerbose,
 	sKerberosAuthentication, sKerberosOrLocalPasswd, sKerberosTicketCleanup,
--	sKerberosGetAFSToken, sKerberosUniqueCCache,
-+	sKerberosGetAFSToken, sKerberosUniqueCCache, sKerberosUseKuserok,
- 	sPasswordAuthentication,
- 	sKbdInteractiveAuthentication, sListenAddress, sAddressFamily,
- 	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
+-	sKerberosGetAFSToken, sKerberosUniqueCCache, sPasswordAuthentication,
++	sKerberosGetAFSToken, sKerberosUniqueCCache, sKerberosUseKuserok, sPasswordAuthentication,
+	sKbdInteractiveAuthentication, sListenAddress, sAddressFamily,
+	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
+	sX11Forwarding, sX11DisplayOffset, sX11UseLocalhost,
 @@ -478,12 +481,14 @@ static struct {
  	{ "kerberosgetafstoken", sUnsupported, SSHCFG_GLOBAL },
  #endif
