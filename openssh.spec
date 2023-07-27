@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 19
+%global openssh_release 20
 
 Name:           openssh
 Version:        8.2p1
@@ -99,6 +99,7 @@ Patch66:        backport-change-convtime-form-returning-long-to-returning-int.pa
 Patch67:        backport-change-types-in-convtime-unit-test-to-int-to-match.patch
 Patch68:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
 Patch69:        set-ssh-config.patch
+Patch70:        backport-fix-CVE-2023-38408-upstream-terminate-process.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -270,6 +271,7 @@ popd
 %patch67 -p1
 %patch68 -p1
 %patch69 -p1
+#%patch70 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -476,6 +478,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-20
+- Type:CVE
+- CVE:CVE-2023-38408
+- SUG:NA
+- DESC:fix CVE-2023-38408
+
 * Tue Feb 28 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-19
 - Type:bugfix
 - CVE:NA
