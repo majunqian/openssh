@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 20
+%global openssh_release 21
 
 Name:           openssh
 Version:        8.2p1
@@ -271,7 +271,7 @@ popd
 %patch67 -p1
 %patch68 -p1
 %patch69 -p1
-#%patch70 -p1
+%patch70 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -478,6 +478,9 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Wed Aug 02 2023 wangqia <wangqia@uniontech.com> - 8.2p1-21
+- CVE:CVE-2023-38408
+
 * Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-20
 - Type:CVE
 - CVE:CVE-2023-38408
