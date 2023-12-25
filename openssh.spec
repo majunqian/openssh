@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 27
+%global openssh_release 28
 
 Name:           openssh
 Version:        8.2p1
@@ -103,6 +103,7 @@ Patch69:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.pa
 Patch70:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
 Patch71:        backport-fix-CVE-2023-38408-upstream-terminate-process.patch
 Patch72:        set-ssh-config.patch
+Patch73:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -278,6 +279,7 @@ popd
 %patch70 -p1
 %patch71 -p1
 %patch72 -p1
+%patch73 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -487,6 +489,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Dec 25 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-28
+- Type:CVE
+- CVE:CVE-2023-51385
+- SUG:NA
+- DESC:fix CVE-2023-51385
+
 * Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-27
 - Type:CVE
 - CVE:CVE-2023-38408
