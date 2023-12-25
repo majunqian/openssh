@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 24
+%global openssh_release 25
 
 Name:           openssh
 Version:        8.8p1
@@ -129,6 +129,10 @@ Patch98:        backport-upstream-test-compat_kex_proposal-by-dtucker.patch
 Patch99:        backport-adapt-compat_kex_proposal-test-to-portable.patch
 Patch100:       backport-fix-CVE-2023-38408-upstream-terminate-process.patch
 Patch101:       backport-upstream-In-channel_request_remote_forwarding-the-pa.patch
+Patch102:       backport-upstream-Refactor-creation-of-KEX-proposal.patch
+Patch103:       backport-upstream-Limit-number-of-entries-in-SSH2_MSG_EXT_INF.patch
+Patch104:       backport-CVE-2023-48795-upstream-implement-strict-key-exchange-in-ssh-and-ss.patch
+Patch105:       backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -308,6 +312,10 @@ popd
 %patch99 -p1
 %patch100 -p1
 %patch101 -p1
+%patch102 -p1
+%patch103 -p1
+%patch104 -p1
+%patch105 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -504,6 +512,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Sat Dec 23 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-25
+- Type:CVE
+- CVE:CVE-2023-48795,CVE-2023-51385
+- SUG:NA
+- DESC:fix CVE-2023-48795 and CVE-2023-51385
+
 * Tue Aug 15 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-24
 - Type:bugfix
 - CVE:NA
