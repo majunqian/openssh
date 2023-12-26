@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 2
+%global openssh_release 3
 
 Name:           openssh
 Version:        9.3p1
@@ -98,6 +98,8 @@ Patch73:        openssh-Add-sw64-architecture.patch
 Patch74:        add-strict-scp-check-for-CVE-2020-15778.patch
 Patch75:        skip-scp-test-if-there-is-no-scp-on-remote-path-as-s.patch
 Patch77:        set-ssh-config.patch
+Patch78:        backport-CVE-2023-48795-upstream-implement-strict-key-exchange-in-ssh-and-ss.patch
+Patch79:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -245,6 +247,8 @@ popd
 %patch74 -p1
 %patch75 -p1
 %patch77 -p1
+%patch78 -p1
+%patch79 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -451,6 +455,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Dec 26 2023 renmingshuai<renmingshuai@huawei.com> - 9.3p1-3
+- Type:CVE
+- CVE:CVE-2023-48795,CVE-2023-51385
+- SUG:NA
+- DESC:fix CVE-2023-48795 and CVE-2023-51385
+
 * Fri Aug 25 2023 renmingshuai<renmingshuai@huawei.com> - 9.3p1-2
 - Type:bugfix
 - CVE:NA
