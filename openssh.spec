@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 22
+%global openssh_release 28
 
 Name:           openssh
 Version:        8.2p1
@@ -29,6 +29,7 @@ Source12:       sshd-keygen@.service
 Source13:       sshd-keygen
 Source14:       sshd.tmpfiles
 Source15:       sshd-keygen.target
+Source16:       ssh-keygen-bash-completion.sh
 Patch0:         openssh-6.7p1-coverity.patch
 Patch1:         openssh-7.6p1-audit.patch
 Patch2:         openssh-7.1p2-audit-race-condition.patch
@@ -97,14 +98,17 @@ Patch64:        backport-CVE-2021-41617-2.patch
 Patch65:        backport-CVE-2021-28041.patch
 Patch66:        backport-change-convtime-form-returning-long-to-returning-int.patch
 Patch67:        backport-change-types-in-convtime-unit-test-to-int-to-match.patch
-Patch68:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
-Patch69:        set-ssh-config.patch
-Patch70:        backport-fix-CVE-2023-38408-upstream-terminate-process.patch
-Patch71:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
+Patch68:        feature-add-SMx-support.patch
+Patch69:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.patch
+Patch70:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
+Patch71:        backport-fix-CVE-2023-38408-upstream-terminate-process.patch
+Patch72:        set-ssh-config.patch
+Patch73:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
-Requires:       openssh-server = %{version}-%{release} %{name}-help
+Requires:       openssh-server = %{version}-%{release}
+Requires:       openssl-libs >= 1:1.1.1f-1
 
 BuildRequires:  gtk2-devel libX11-devel openldap-devel autoconf automake perl-interpreter perl-generators
 BuildRequires:  zlib-devel audit-libs-devel >= 2.0.5 util-linux groff pam-devel fipscheck-devel >= 1.3.0
@@ -274,6 +278,8 @@ popd
 %patch69 -p1
 %patch70 -p1
 %patch71 -p1
+%patch72 -p1
+%patch73 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -354,6 +360,7 @@ mkdir -p -m755 $RPM_BUILD_ROOT%{_sysconfdir}/ssh
 mkdir -p -m755 $RPM_BUILD_ROOT%{_sysconfdir}/ssh/ssh_config.d
 mkdir -p -m755 $RPM_BUILD_ROOT%{_libexecdir}/openssh
 mkdir -p -m755 $RPM_BUILD_ROOT%{_var}/empty/sshd
+mkdir -p -m755 $RPM_BUILD_ROOT%{_sysconfdir}/bash_completion.d
 
 %make_install
 
@@ -377,6 +384,7 @@ install -m755 contrib/ssh-copy-id $RPM_BUILD_ROOT%{_bindir}/
 install contrib/ssh-copy-id.1 $RPM_BUILD_ROOT%{_mandir}/man1/
 install -m644 -D %{SOURCE14} $RPM_BUILD_ROOT%{_tmpfilesdir}/%{name}.conf
 install contrib/gnome-ssh-askpass $RPM_BUILD_ROOT%{_libexecdir}/openssh/gnome-ssh-askpass
+install -m644 %{SOURCE16} $RPM_BUILD_ROOT/etc/bash_completion.d/ssh-keygen-bash-completion.sh
 
 ln -s gnome-ssh-askpass $RPM_BUILD_ROOT%{_libexecdir}/openssh/ssh-askpass
 install -m 755 -d $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
@@ -415,6 +423,7 @@ getent passwd sshd >/dev/null || \
 %attr(0755,root,root) %{_bindir}/ssh-keygen
 %attr(0755,root,root) %dir %{_libexecdir}/openssh
 %attr(2555,root,ssh_keys) %{_libexecdir}/openssh/ssh-keysign
+%attr(0644,root,root) %{_sysconfdir}/bash_completion.d/ssh-keygen-bash-completion.sh
 
 %files clients
 %attr(0755,root,root) %{_bindir}/ssh
@@ -480,58 +489,97 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
-* Mon Dec 25 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-22
+* Mon Dec 25 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-28
 - Type:CVE
 - CVE:CVE-2023-51385
 - SUG:NA
 - DESC:fix CVE-2023-51385
 
-* Wed Aug 02 2023 wangqia <wangqia@uniontech.com> - 8.2p1-21
-- CVE:CVE-2023-38408
-
-* Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-20
+* Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-27
 - Type:CVE
 - CVE:CVE-2023-38408
 - SUG:NA
-- DESC:fix CVE-2023-38408
+- DESC:fix CVE-2023-38408 and set ssh default config
 
-* Tue Feb 28 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-19
-- Type:bugfix
-- CVE:NA
-- SUG:NA
-- DESC:set default ssh_config
-
-* Mon Jan 09 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-18
+* Mon Jan 09 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-26
 - Type:bugfix
 - CVE:
 - SUG:NA
 - DESC:fix possible NULL deref when built without FIDO
 
-* Fri Jan 06 2023 renmingshuai<renmingshuai@hauwei.com> - 8.2p1-17
-- Type:requirement
-- CVE:NA
-- SUG:NA
-- DESC:enable make tests
-
-* Tue Feb 8 2022 renmingshuai<renmingshuai@hauwei.com> - 8.2P1-16
+* Tue Jan 03 2023 renmingshuai<renmingshuai@huawei.cn> - 8.2p1-25
 - Type:bugfix
-- CVE:NA
+- CVE:
 - SUG:NA
-- DESC:change convtime from returning long to returning int
+- DESC:always make tests
 
-* Wed Dec 15 2021 renmingshuai<renmingshuai@hauwei.com> - 8.2P1-15
+* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.cn> - 8.2P1-24
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:ssh-keygen -Y check-novalidate requires namespace or SEGV
+
+* Fri Sep 9 2022 lvfei<lvfei@kylinos.cn> - 8.2P1-23
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC: remove require openssh-help version
+
+* Thu Sep 8 2022 licihua<licihua@huawei.com> - 8.2P1-22
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC: define openssh-develp version
+
+* Wed Sep 5 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-21
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:add require openssl version
+
+* Mon Sep 5 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-20
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:set ssh_config
+
+* Mon Sep 5 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-19
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:add ssh-keygen bash completion
+
+* Sat Sep 3 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-18
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:modify After=network.target in sshd.service
+
+* Thu Sep 1 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-17
+- Type:requirement
+- CVE:
+- SUG:NA
+- DESC:add SMx support in openssh
+
+* Tue Feb 8 2022 renmingshuai<renmingshuai@huawei.com> - 8.2P1-16
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:change convtime form returning long to returning int
+
+* Wed Dec 15 2021 renmingshuai<renmingshuai@huawei.com> - 8.2P1-15
 - Type:cves
 - CVE:CVE-2021-28041
 - SUG:NA
 - DESC:fix CVE-2021-28041
 
-* Sat Oct 09 2021 renmingshuai<renmingshuai@hauwei.com> - 8.2P1-14
+* Sat Oct 09 2021 renmingshuai<renmingshuai@huawei.com> - 8.2P1-14
 - Type:bugfix
 - CVE:CVE-2021-41617
 - SUG:NA
 - DESC:fix CVE-2021-41617
 
-* Sat Aug 7 2021 seuzw<930zhaowei@163.com> - 8.2P1-13
+* Mon Aug 09 2021 chxssg<chxssg@qq.com> - 8.2P1-13
 - Type:bugfix
 - CVE:NA
 - SUG:NA
@@ -543,28 +591,28 @@ getent passwd sshd >/dev/null || \
 - SUG:NA
 - DESC:add strict-scp-check for check command injection
 
-* Wed Jul 21 2021 panchenbo<panchenbo@uniontech.com> - 8.2P1-11
+* Mon Jul 12 2021 panchenbo<panchenbo@uniontech.com> - 8.2P1-11
 - fix pam_ssh_agent_auth.8.gz conflicts
 
-* Fri May 21 2021 renmingshuai<renmingshuai@huawei.com> - 8.2P1-10
-- Type:cves
-- ID:NA
-- SUG:NA
-- DESC:fix /etc/ssh generate key file access permission error
-
-* Tue Jan 12 2021 yuboyun<yuboyun@huawei.com> - 8.2P1-9
+* Tue Jan 12 2021 yuboyun<yuboyun@huawei.com> - 8.2P1-10
 - Type:cves
 - ID:CVE-2020-14145
 - SUG:NA
 - DESC:Fix CVE-2020-14145
 
-* Wed Nov 18 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-8
+* Fri Dec 18 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-9
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:adjust pam_ssh_agent_auth release number
+- DESC:update key file permissions to 600
 
-* Tue Nov 17 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-7
+* Wed Dec 09 2020 quanhongfei<quanhongfei@huawei.com> - 8.2P1-8
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix /etc/ssh/ generate key file access premission error
+
+* Wed Nov 18 2020 gaihuiying<gaihuiying1@huawei.com> - 8.2P1-7
 - Type:bugfix
 - CVE:NA
 - SUG:NA
