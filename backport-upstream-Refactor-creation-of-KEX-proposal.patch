@@ -329,7 +329,7 @@ index dd7e1d4..aa3c3b7 100644
 --- a/sshd.c
 +++ b/sshd.c
 @@ -1,4 +1,4 @@
--/* $OpenBSD: sshd.c,v 1.589 2022/07/01 03:39:44 dtucker Exp $ */
+-/* $OpenBSD: sshd.c,v 1.594 2022/12/16 06:56:47 djm Exp $ */
 +/* $OpenBSD: sshd.c,v 1.599 2023/03/06 12:14:48 dtucker Exp $ */
  /*
   * Author: Tatu Ylonen <ylo@cs.hut.fi>
