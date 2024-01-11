@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 23
+%global openssh_release 26
 
 Name:           openssh
 Version:        8.8p1
@@ -88,20 +88,20 @@ Patch57:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
 Patch58:        bugfix-openssh-fix-sftpserver.patch
 Patch59:        set-sshd-config.patch
 Patch60:        backport-fix-possible-NULL-deref-when-built-without-FIDO.patch
-Patch61:        add-strict-scp-check-for-CVE-2020-15778.patch
-Patch62:        feature-add-SMx-support.patch
-Patch63:        backport-upstream-if-sshpkt-functions-fail-then-password-is-n.patch
-Patch64:        backport-upstream-Make-sure-not-to-fclose-the-same-fd-twice-i.patch
-Patch65:        backport-upstream-Donot-attempt-to-fprintf-a-null-identity-co.patch
-Patch66:        backport-upstream-ignore-SIGPIPE-earlier-in-main-specifically.patch
-Patch67:        backport-upstream-Always-return-allocated-strings-from-the-ke.patch
-Patch68:        backport-Don-t-leak-the-strings-allocated-by-order_h.patch
-Patch69:        backport-Return-ERANGE-from-getcwd-if-buffer-size-is-1.patch
-Patch70:        backport-upstream-double-free-in-error-path-from-Eusgor-via-G.patch
-Patch71:        openssh-Add-sw64-architecture.patch
-Patch72:        backport-upstream-a-little-extra-debugging.patch
-Patch73:        backport-upstream-better-debugging-for-connect_next.patch
-Patch74:        add-loongarch.patch
+Patch61:        feature-add-SMx-support.patch
+Patch62:        backport-upstream-a-little-extra-debugging.patch
+Patch63:        backport-upstream-better-debugging-for-connect_next.patch
+Patch64:        openssh-Add-sw64-architecture.patch
+Patch65:        add-loongarch.patch
+Patch66:        backport-upstream-if-sshpkt-functions-fail-then-password-is-n.patch
+Patch67:        backport-upstream-Make-sure-not-to-fclose-the-same-fd-twice-i.patch        
+Patch68:        backport-upstream-Donot-attempt-to-fprintf-a-null-identity-co.patch
+Patch69:        backport-upstream-ignore-SIGPIPE-earlier-in-main-specifically.patch
+Patch70:        backport-upstream-Always-return-allocated-strings-from-the-ke.patch
+Patch71:        backport-Don-t-leak-the-strings-allocated-by-order_h.patch
+Patch72:        backport-Return-ERANGE-from-getcwd-if-buffer-size-is-1.patch
+Patch73:        backport-upstream-double-free-in-error-path-from-Eusgor-via-G.patch
+Patch74:        add-strict-scp-check-for-CVE-2020-15778.patch
 Patch75:        backport-upstream-ssh-keygen-Y-check-novalidate-requires-name.patch
 Patch76:        backport-upstream-avoid-integer-overflow-of-auth-attempts-har.patch
 Patch77:        backport-Skip-scp3-test-if-there-s-no-scp-on-remote-path.patch
@@ -128,10 +128,9 @@ Patch97:        backport-upstream-Ensure-that-there-is-a-terminating-newline-.pa
 Patch98:        backport-upstream-test-compat_kex_proposal-by-dtucker.patch
 Patch99:        backport-adapt-compat_kex_proposal-test-to-portable.patch
 Patch100:       backport-fix-CVE-2023-38408-upstream-terminate-process.patch
-Patch101:       backport-upstream-Refactor-creation-of-KEX-proposal.patch
-Patch102:       backport-upstream-Limit-number-of-entries-in-SSH2_MSG_EXT_INF.patch
-Patch103:       backport-CVE-2023-48795-upstream-implement-strict-key-exchange-in-ssh-and-ss.patch
-Patch104:       backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
+Patch101:       backport-upstream-In-channel_request_remote_forwarding-the-pa.patch
+Patch102:       backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
+Patch103:       backport-CVE-2023-48795.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -313,7 +312,6 @@ popd
 %patch101 -p1
 %patch102 -p1
 %patch103 -p1
-%patch104 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -510,131 +508,149 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
-* Wed Dec 27 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-23
+* Wed Jan 10 2024 renmingshuai<renmingshuai@huawei.com> - 8.8p1-26
+- Type:CVE
+- CVE:CVE-2023-48795
+- SUG:NA
+- DESC:fix CVE-2023-48795 by using the other patch instead
+
+* Sat Dec 23 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-25
 - Type:CVE
 - CVE:CVE-2023-48795,CVE-2023-51385
 - SUG:NA
 - DESC:fix CVE-2023-48795 and CVE-2023-51385
 
-* Thu Jul 27 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-22
+* Tue Aug 15 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-24
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:In channel_request_remote_forwarding the parameters
+
+* Thu Jul 27 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-23
 - Type:CVE
 - CVE:CVE-2023-38408
 - SUG:NA
 - DESC:fix CVE-2023-38408
 
-* Tue Jun 13 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-21
+* Wed Jun 7 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-22
 - Type:bugfix
 - CVE:NA
 - SUG:NA
 - DESC:fix misspelling
 
-* Sat May 27 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-20
+* Sat May 27 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-21
 - Type:bugfix
 - CVE:NA
 - SUG:NA
 - DESC:fix environment variable
 
-* Sat Mar 18 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-19
+* Thu Mar 23 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-20
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:backport some upstream patches
+- DESC:backport some upstream patches and modify some patches numbers
 
-* Tue Feb 28 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-18
+* Thu Mar 09 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-19
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:set default ssh_config
+- DESC:set default ssh config
 
-* Mon Feb 06 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-17
+* Mon Feb 06 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-18
 - Type:CVE
 - CVE:CVE-2023-25136
 - SUG:NA
 - DESC:fix CVE-2023-25136
 
-* Tue Jan 03 2023 renmingshuai <renmingshuai@huawei.com> - 8.8p1-16
+* Fri Jan 06 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-17
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:fix test failure and always make tests
+- DESC:fix test failure and enable make tests
 
-* Thu Dec 29 2022 renmingshuai <renmingshuai@huawei.com> - 8.8p1-15
+* Tue Jan 03 2023 renmingshuai<renmingshuai@huawei.com> - 8.8p1-16
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:avoid integer overflow of auth attempts
+- DESC:always make tests
 
-* Fri Dec 16 2022 renmingshuai <renmingshuai@huawei.com> - 8.8p1-14
+* Thu Dec 29 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-15
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:avoid integer overflow of auth attempts har
+
+* Fri Dec 16 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-14
 - Type:bugfix
 - CVE:NA
 - SUG:NA
 - DESC:Fix ssh-keygen -Y check novalidate requires name
 
-* Mon Nov 28 2022 zhaozhen <zhaozhen@loongson.cn> - 8.8p1-13
-- Type:feature
-- CVE:NA
-- SUG:NA
-- DESC:Add loongarch64 support
-
-* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-12
-- Type:bugfix
-- CVE:NA
-- SUG:NA
-- DESC:PubkeyAcceptedKeyTypes has been renamed to PubkeyAcceptedAlgorithms in openssh-8.5p1
-
-* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-11
-- Type:bugfix
-- CVE:NA
-- SUG:NA
-- DESC:add better debugging
-
-* Mon Nov 14 2022 wuzx<wuzx1226@qq.com> - 8.8p1-10
-- Type:feature
-- CVE:NA
-- SUG:NA
-- DESC:Add sw64 architecture
-
-* Wed Nov 2 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-9
-- Type:requirement
-- CVE:NA
-- SUG:NA
-- DESC:add ssh-keygen bash completion
-
-* Sun Oct 09 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-8
-- Type:bugfix
-- CVE:NA
-- SUG:NA
-- DESC:backport some upstream patches
-
-* Thu Sep 22 2022 renmingshuai<renmingshuai@huawei.com> - 8.8P1-7
-- Type:requirement
-- CVE:NA
-- SUG:NA
-- DESC:add SMx support
-
-* Thu Sep 01 2022 duyiwei<duyiwei@kylinos.cn> - 8.8P1-6
-- Type:bugfix
-- CVE:NA
-- SUG:NA
-- DESC:enable "include /etc/ssh/sshd_config.d/*.config" again
-
-* Sat Jun 25 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-5
+* Tue Dec 13 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-13
 - Type:bugfix
 - CVE:NA
 - SUG:NA
 - DESC:add strict scp check for CVE-2020-15778
 
-* Sat Jun 25 2022 Rimsky<3491577@qq.com> - 8.8p1-4
+* Tue Dec 13 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-12
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:backport some upstream patches
+
+* Tue Dec 13 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-11
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:Add loongarch64 architecture
+
+* Tue Dec 13 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-10
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:Add sw64 architecture
+
+* Wed Dec 7 2022 duyiwei<duyiwei@kylinos.cn> - 8.8P1-9
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:enable "include /etc/ssh/sshd_config.d/*.config" again
+
+* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-8
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:PubkeyAcceptedKeyTypes has been renamed to PubkeyAcceptedAlgorithms in openssh-8.5p1
+
+* Mon Nov 28 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-7
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:add better debugging
+
+* Wed Nov 2 2022 renmingshuai<renmingshuai@huawei.com> - 8.8p1-6
+- Type:requirement
+- CVE:NA
+- SUG:NA
+- DESC:add ssh-keygen bash completion
+
+* Tue Oct 18 2022 majun<majun65@huawei.com> - 8.8p1-5
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:add smx support in openssh
+
+* Sat Jun 25 2022 Rimsky<349157738@qq.com> - 8.8p1-4
 - Type:bugfix
 - CVE:NA
 - SUG:NA
 - DESC:fix possible NULL deref when built without FIDO
 
-* Mon Apr 25 2022 Kai Liu <kai.liu@suse.com> - 8.8p1-3
+* Thu May 05 2022 seuzw<930zhaowei@163.com> - 8.8p1-3
 - Type:bugfix
 - CVE:NA
 - SUG:NA
-- DESC:Fix incorrect sftp-server binary path in /etc/ssh/sshd_config
+- DESC:fix incorrect sftp-server binary path in /etc/ssh/sshd_config
 
 * Tue Mar 08 2022 kircher<majun65@huawei.com> - 8.8P1-2
 - Type:bugfix
