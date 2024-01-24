@@ -6,10 +6,10 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 3
+%global openssh_release 1
 
 Name:           openssh
-Version:        9.3p1
+Version:        9.3p2
 Release:        %{openssh_release}
 URL:            http://www.openssh.com/portable.html
 License:        BSD
@@ -86,7 +86,6 @@ Patch57:        openssh-8.7p1-minrsabits.patch
 Patch58:        openssh-8.7p1-ibmca.patch
 Patch60:        openssh-8.7p1-ssh-manpage.patch
 Patch61:        openssh-8.7p1-negotiate-supported-algs.patch
-Patch65:        openssh-9.3p1-upstream-cve-2023-38408.patch
 Patch66:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
 Patch67:        bugfix-openssh-add-option-check-username-splash.patch
 Patch68:        feature-openssh-7.4-hima-sftpserver-oom-and-fix.patch
@@ -231,7 +230,6 @@ popd
 %patch58 -p1 -b .ibmca
 %patch60 -p1 -b .ssh-manpage
 %patch61 -p1 -b .negotiate-supported-algs
-%patch65 -p1 -b .cve-2023-38408
 %patch1 -p1 -b .audit
 %patch2 -p1 -b .audit-race
 %patch0 -p1 -b .coverity
@@ -455,6 +453,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Wed Jan 24 2024 renmingshuai<renmingshuai@huawei.com> - 9.3p2-1
+- Type:update
+- CVE:NA
+- SUG:NA
+- DESC:update to 9.3p2
+
 * Tue Dec 26 2023 renmingshuai<renmingshuai@huawei.com> - 9.3p1-3
 - Type:CVE
 - CVE:CVE-2023-48795,CVE-2023-51385
