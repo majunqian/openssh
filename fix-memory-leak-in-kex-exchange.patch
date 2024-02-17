@@ -1,0 +1,25 @@
+From 7a7862590cbe1f7a9d8957fdc78f324a1bdfc520 Mon Sep 17 00:00:00 2001
+From: songjuntao <songjuntao@kylinos.cn>
+Date: Fri, 2 Feb 2024 15:55:13 +0800
+Subject: [PATCH] fix memory leak in kex exchange function
+
+Signed-off-by: songjuntao <songjuntao@kylinos.cn>
+---
+ sshconnect2.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sshconnect2.c b/sshconnect2.c
+index b6e2197..d3ceee4 100644
+--- a/sshconnect2.c
++++ b/sshconnect2.c
+@@ -385,6 +385,7 @@ ssh_kex2(struct ssh *ssh, char *host, struct sockaddr *hostaddr, u_short port,
+ 	free(prop_kex);
+ 	free(prop_enc);
+ 	free(prop_hostkey);
++	free(s);
+ }
+ 
+ /*
+-- 
+2.33.0
+
