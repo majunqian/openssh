@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 28
+%global openssh_release 29
 
 Name:           openssh
 Version:        8.8p1
@@ -79,7 +79,6 @@ Patch48:        backport-openssh-8.0p1-openssl-kdf.patch
 Patch49:        backport-openssh-8.2p1-visibility.patch
 Patch50:        backport-openssh-8.2p1-x11-without-ipv6.patch
 Patch51:        backport-openssh-8.0p1-keygen-strip-doseol.patch
-Patch52:        backport-openssh-8.0p1-preserve-pam-errors.patch
 Patch53:        backport-openssh-8.7p1-scp-kill-switch.patch
 Patch54:        bugfix-sftp-when-parse_user_host_path-empty-path-should-be-allowed.patch
 Patch55:        bugfix-openssh-6.6p1-log-usepam-no.patch
@@ -256,7 +255,6 @@ popd
 %patch49 -p1 -b .visibility
 %patch50 -p1 -b .x11-ipv6
 %patch51 -p1 -b .keygen-strip-doseol
-%patch52 -p1 -b .preserve-pam-errors
 %patch53 -p1 -b .kill-scp
 %patch1 -p1 -b .audit
 %patch2 -p1 -b .audit-race
@@ -510,6 +508,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Thu Mar 14 2024 renmingshuai<renmingshuai@huawei.com> - 8.8p1-29
+- Type:bugfix
+- CVE:
+- SUG:NA
+- DESC:fix setting the number of authentication attempts failed
+
 * Fri Feb 2 2024 songjuntao<songjuntao@kylinos.cn> - 8.8p1-28
 - Type:bugfix
 - CVE:
