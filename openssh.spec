@@ -321,7 +321,7 @@ popd
 if [ -e /sys/fs/selinux/enforce ]; then 
     # Store the SElinux state
     cat /sys/fs/selinux/enforce > selinux.tmp
-    setenfore 0
+    setenforce 0
 fi
 make tests
 if [ -e /sys/fs/selinux/enforce ]; then
