@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 5
+%global openssh_release 6
 
 Name:           openssh
 Version:        9.3p2
@@ -101,6 +101,19 @@ Patch78:        backport-CVE-2023-48795-upstream-implement-strict-key-exchange-i
 Patch79:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 Patch80:        backport-fix-CVE-2024-6387.patch
 Patch81:        backport-CVE-2023-51384-upstream-apply-destination-constraints-to-all-p11-ke.patch
+Patch82:        backport-upstream-Make-sure-sftp_get_limits-only-returns-0-if.patch
+Patch83:        backport-upstream-when-connecting-via-socket-the-default-case.patch
+Patch84:        backport-upstream-set-errno-EAFNOSUPPORT-when-filtering-addre.patch
+Patch85:        backport-upstream-when-invoking-KnownHostsCommand-to-determin.patch
+Patch86:        backport-upstream-ensure-key_fd-is-filled-when-DSA-is-disable.patch
+Patch87:        backport-upstream-fix-memory-leak-in-mux-proxy-mode-when-requ.patch
+Patch88:        backport-openssh-7.7p1-fips.patch
+Patch89:        backport-CVE-2021-36368-added-option-to-disable-trivial-auth.patch
+Patch90:        backport-upstream-Fix-proxy-multiplexing-O-proxy-bug.patch
+Patch91:        backport-openssh-6.6p1-keyperm.patch
+Patch92:        backport-upstream-make-parsing-user-host-consistently-look-for-the-last-in.patch
+Patch93:        backport-upstream-Do-not-apply-authorized_keys-options-when-signature.patch
+Patch94:        backport-upstream-some-extra-paranoia.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -251,6 +264,19 @@ popd
 %patch79 -p1
 %patch80 -p1
 %patch81 -p1
+%patch82 -p1
+%patch83 -p1
+%patch84 -p1
+%patch85 -p1
+%patch86 -p1
+%patch87 -p1
+%patch88 -p1
+%patch89 -p1
+%patch90 -p1
+%patch91 -p1
+%patch92 -p1
+%patch93 -p1
+%patch94 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -467,6 +493,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Oct 29 2024 bitianyuan <bitianyuan@huawei.com> - 9.3p2-6
+- Type:bugfix
+- ID:NA
+- SUG:NA
+- DESC:backport some upstream patches
+
 * Fri Jul 12 2024 renmingshuai <renmingshuai@huawei.com> - 9.3p2-5
 - Type:CVE
 - CVE:CVE-2023-51384
