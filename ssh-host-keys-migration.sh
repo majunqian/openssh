@@ -1,4 +1,4 @@
-#!/usr/bin/bash 
+#!/bin/bash
 set -eu -o pipefail
 #
 # Example output looks like:
