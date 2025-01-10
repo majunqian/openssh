@@ -1,23 +1,37 @@
 From a8ad7a2952111c6ce32949a775df94286550af6b Mon Sep 17 00:00:00 2001
 From: "djm@openbsd.org" <djm@openbsd.org>
 Date: Fri, 6 Sep 2024 02:30:44 +0000
-Subject: [PATCH] upstream: make parsing user@host consistently look for the
-  last '@' in the string rather than the first. This makes it possible to
-  use usernames that contain '@' characters.
+Subject: upstream: make parsing user@host consistently look for the last '@'
+ in
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Conflict:NA
-Reference:https://anongit.mindrot.org/openssh.git/commit/a8ad7a2952111c6ce32949a775df94286550af6b
+the string rather than the first. This makes it possible to use usernames
+that contain '@' characters.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Prompted by Max Zettlmeißl; feedback/ok millert@
+
+OpenBSD-Commit-ID: 0b16eec246cda15469ebdcf3b1e2479810e394c5
 ---
- match.c   | 6 +++---
- ssh-add.c | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ match.c   | 8 ++++----
+ ssh-add.c | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/match.c b/match.c
-index 3ac854d..b9a8225 100644
+index d6af2561..3ef53693 100644
 --- a/match.c
 +++ b/match.c
-@@ -241,17 +241,17 @@ match_user(const char *user, const char *host, const char *ipaddr,
+@@ -1,4 +1,4 @@
+-/* $OpenBSD: match.c,v 1.44 2023/04/06 03:19:32 djm Exp $ */
++/* $OpenBSD: match.c,v 1.45 2024/09/06 02:30:44 djm Exp $ */
+ /*
+  * Author: Tatu Ylonen <ylo@cs.hut.fi>
+  * Copyright (c) 1995 Tatu Ylonen <ylo@cs.hut.fi>, Espoo, Finland
+@@ -241,7 +241,7 @@ match_user(const char *user, const char *host, const char *ipaddr,
  
  	/* test mode */
  	if (user == NULL && host == NULL && ipaddr == NULL) {
@@ -26,7 +40,9 @@ index 3ac854d..b9a8225 100644
  		    match_host_and_ip(NULL, NULL, p + 1) < 0)
  			return -1;
  		return 0;
- 	}
+@@ -250,11 +250,11 @@ match_user(const char *user, const char *host, const char *ipaddr,
+ 	if (user == NULL)
+ 		return 0; /* shouldn't happen */
  
 -	if ((p = strchr(pattern, '@')) == NULL)
 +	if (strrchr(pattern, '@') == NULL)
@@ -39,10 +55,16 @@ index 3ac854d..b9a8225 100644
  
  	if ((ret = match_pattern(user, pat)) == 1)
 diff --git a/ssh-add.c b/ssh-add.c
-index 8cba0a7..2b081d6 100644
+index e532d5ce..0035cb84 100644
 --- a/ssh-add.c
 +++ b/ssh-add.c
-@@ -712,7 +712,7 @@ parse_dest_constraint_hop(const char *s, struct dest_constraint_hop *dch,
+@@ -1,4 +1,4 @@
+-/* $OpenBSD: ssh-add.c,v 1.169 2023/12/18 14:46:56 djm Exp $ */
++/* $OpenBSD: ssh-add.c,v 1.173 2024/09/06 02:30:44 djm Exp $ */
+ /*
+  * Author: Tatu Ylonen <ylo@cs.hut.fi>
+  * Copyright (c) 1995 Tatu Ylonen <ylo@cs.hut.fi>, Espoo, Finland
+@@ -696,7 +696,7 @@ parse_dest_constraint_hop(const char *s, struct dest_constraint_hop *dch,
  
  	memset(dch, '\0', sizeof(*dch));
  	os = xstrdup(s);
@@ -52,5 +74,4 @@ index 8cba0a7..2b081d6 100644
  	else {
  		*host++ = '\0';
 -- 
-2.43.0
-
+cgit v1.2.3
