@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 6
+%global openssh_release 7
 
 Name:           openssh
 Version:        9.3p2
@@ -493,6 +493,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Jan 14 2025 bitianyuan <bitianyuan@huawei.com> - 9.3p2-7
+- Type:bugfix
+- ID:NA
+- SUG:NA
+- DESC:fix the missing member of the struct Authmethod method_gsskeyex
+
 * Tue Oct 29 2024 bitianyuan <bitianyuan@huawei.com> - 9.3p2-6
 - Type:bugfix
 - ID:NA
