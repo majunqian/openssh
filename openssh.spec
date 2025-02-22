@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 4
+%global openssh_release 5
 
 Name:           openssh
 Version:        9.6p1
@@ -111,6 +111,8 @@ Patch70:        backport-upstream-make-parsing-user-host-consistently-look-for-t
 Patch71:        backport-upstream-Do-not-apply-authorized_keys-options-when-signature.patch
 Patch72:        backport-upstream-some-extra-paranoia.patch
 Patch73:        backport-fix-CVE-2024-39894.patch
+Patch74:        backport-fix-CVE-2025-26465.patch
+Patch75:        backport-fix-CVE-2025-26466.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -268,6 +270,8 @@ popd
 %patch -P 71 -p1
 %patch -P 72 -p1
 %patch -P 73 -p1
+%patch -P 74 -p1
+%patch -P 75 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -499,6 +503,12 @@ fi
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Tue Feb 18 2025 bitianyuan <bitianyuan@huawei.com> - 9.6p1-5
+- Type:CVE
+- CVE:CVE-2025-26465 CVE-2025-26466
+- SUG:NA
+- DESC:Fix CVE-2025-26465 CVE-2025-26466
+
 * Fri Feb 7 2025 bitianyuan <bitianyuan@huawei.com> - 9.6p1-4
 - Type:CVE
 - CVE:CVE-2024-39894
