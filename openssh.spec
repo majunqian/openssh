@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 34
+%global openssh_release 35
 
 Name:           openssh
 Version:        8.8p1
@@ -135,6 +135,7 @@ Patch105:       backport-fix-CVE-2024-6387.patch
 Patch106:       backport-fix-CVE-2024-6409.patch
 Patch107:       backport-upstream-Set-OPENSSL_BIN-from-OpenSSL-directory.patch
 Patch108:       backport-CVE-2025-26465-Don-t-reply-to-PING-in-preauth-phase-or-during-KEX.patch
+Patch109:       backport-upstream_CVE-2025-32728.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -320,6 +321,7 @@ popd
 %patch106 -p1
 %patch107 -p1
 %patch108 -p1
+%patch109 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-0.10.4
@@ -526,6 +528,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Mon Apr 14 2025 hdliu<hdliu@linx-info.com> - 8.8p1-35
+- Type:CVE
+- CVE:CVE-2025-32728
+- SUG:NA
+- DESC:Fix CVE-2025-32728
+
 * Tue Feb 18 2025 bitianyuan<bitianyuan@huawei.com> - 8.8p1-34
 - Type:CVE
 - CVE:CVE-2025-26465
