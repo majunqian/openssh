@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 30
+%global openssh_release 31
 
 Name:           openssh
 Version:        8.2p1
@@ -106,6 +106,8 @@ Patch72:        set-ssh-config.patch
 Patch73:        backport-CVE-2023-51385-upstream-ban-user-hostnames-with-most-shell-metachar.patch
 Patch74:        backport-CVE-2023-48795.patch
 Patch75:        fix-memory-leak-in-kex-exchange.patch
+Patch76:        backport-fix-CVE-2025-26465.patch
+Patch77:        backport-fix-CVE-2025-32728.patch
 
 Requires:       /sbin/nologin
 Requires:       libselinux >= 2.3-5 audit-libs >= 1.0.8
@@ -284,6 +286,8 @@ popd
 %patch73 -p1
 %patch74 -p1
 %patch75 -p1
+%patch76 -p1
+%patch77 -p1
 
 autoreconf
 pushd pam_ssh_agent_auth-0.10.3
@@ -493,6 +497,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Apr 11 2025 bitianyuan<bitianyuan@huawei.com> - 8.2p1-31
+- Type:CVE
+- CVE:CVE-2025-26465 CVE-2025-32728
+- SUG:NA
+- DESC:fix CVE-2025-26465 CVE-2025-32728
+
 * Fri Feb 2 2024 songjuntao<songjuntao@kylinos.cn> - 8.2p1-30
 - Type:bugfix
 - CVE:
