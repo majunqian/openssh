@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 31
+%global openssh_release 32
 
 Name:           openssh
 Version:        8.2p1
@@ -497,6 +497,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Aug 1 2025 zhangbinqin<zhangbinqin@h-partners.com> - 8.2p1-32
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix the missing member of the struct Authmethod method_gsskeyex
+
 * Fri Apr 11 2025 bitianyuan<bitianyuan@huawei.com> - 8.2p1-31
 - Type:CVE
 - CVE:CVE-2025-26465 CVE-2025-32728
