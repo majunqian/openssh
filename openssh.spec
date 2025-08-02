@@ -6,7 +6,7 @@
 %{?no_gtk2:%global gtk2 0}
 
 %global sshd_uid    74
-%global openssh_release 35
+%global openssh_release 36
 
 Name:           openssh
 Version:        8.8p1
@@ -528,6 +528,12 @@ getent passwd sshd >/dev/null || \
 %attr(0644,root,root) %{_mandir}/man8/sftp-server.8*
 
 %changelog
+* Fri Aug 1 2025 zhangbinqin<zhangbinqin@h-partners.com> - 8.8p1-36
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix the missing member of the struct Authmethod method_gsskeyex
+
 * Mon Apr 14 2025 hdliu<hdliu@linx-info.com> - 8.8p1-35
 - Type:CVE
 - CVE:CVE-2025-32728
